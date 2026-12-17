@@ -77,16 +77,6 @@ export default function HomeApp() {
               {started ? "Continuar practicando" : "Empezar quiz"} <Icon name="arrow" size={18} />
             </Link>
           </article>
-
-          <Link href="/guia-hta" className={styles.studyCard}>
-            <span className={styles.featureIcon} aria-hidden="true">
-              <Icon name="pulse" size={20} />
-            </span>
-            <span className={styles.featureTitle}>Guía HTA 2025</span>
-            <span className={styles.featureDesc}>
-              613 preguntas por niveles para aprender de memoria la guía AHA/ACC de hipertensión.
-            </span>
-          </Link>
         </div>
       </section>
 

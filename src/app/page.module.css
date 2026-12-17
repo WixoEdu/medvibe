@@ -239,12 +239,6 @@
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 900px) {
-  .studyGrid {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-
 .quizCard {
   display: flex;
   flex-direction: column;
@@ -298,22 +292,6 @@
 
 .quizButton:hover {
   background: var(--color-accent-hover);
-}
-
-.studyCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.3rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.studyCard:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
 }
 
 .reinforceGrid {
