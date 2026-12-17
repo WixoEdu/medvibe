@@ -43,7 +43,10 @@ export default function HomeApp() {
   return (
     <div>
       <section className={styles.hero}>
-        <h1 className={styles.title}>Prepárate para tu residencia médica en Guatemala</h1>
+        <h1 className={styles.title}>
+          <span>Prepárate para tu residencia</span>
+          <span>médica en Guatemala</span>
+        </h1>
         <p className={styles.subtitle}>
           Medvibe organiza tu estudio por las áreas troncales del examen: Medicina Interna, Cirugía,
           Pediatría, Ginecología-Obstetricia y Salud Pública. Practica con quiz, flashcards, juegos y
@@ -59,7 +62,6 @@ export default function HomeApp() {
 
         <div className={styles.studyGrid}>
           <article className={styles.quizCard}>
-            <span className={styles.quizBadge}>Tu práctica principal</span>
             <span className={styles.quizIcon} aria-hidden="true">
               <Icon name="quiz" size={26} />
             </span>
@@ -75,19 +77,9 @@ export default function HomeApp() {
               </p>
             )}
             <Link href="/quiz" className={styles.quizButton}>
-              {started ? "Continuar practicando" : "Empezar quiz"} <Icon name="arrow" size={18} />
+              {started ? "Continuar estudiando" : "Empezar a estudiar"} <Icon name="arrow" size={18} />
             </Link>
           </article>
-
-          <Link href="/guia-hta" className={styles.studyCard}>
-            <span className={styles.featureIcon} aria-hidden="true">
-              <Icon name="pulse" size={20} />
-            </span>
-            <span className={styles.featureTitle}>Guía HTA 2025</span>
-            <span className={styles.featureDesc}>
-              613 preguntas por niveles para aprender de memoria la guía AHA/ACC de hipertensión.
-            </span>
-          </Link>
         </div>
       </section>
 
