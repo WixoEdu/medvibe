@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import type { HtaQuestion } from "@/types/content";
 import { shuffle } from "@/lib/shuffle";
+import { useLocalStorage } from "@/lib/useLocalStorage";
+import { STORAGE_KEYS } from "@/lib/storageKeys";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import SourceTag from "@/components/ui/SourceTag";
@@ -13,6 +15,7 @@ const OPTION_LETTERS = ["A", "B", "C", "D"];
 const COUNT_OPTIONS = [20, 50, 100];
 
 type Mode = "quiz" | "memorizar";
+type View = "niveles" | "libre";
 type Stage = "config" | "session" | "results";
 
 interface Prepared {
@@ -25,6 +28,16 @@ interface Answer {
   item: Prepared;
   selectedIndex: number | null;
 }
+
+const PASS_PCT = 70;
+
+interface LevelProgress {
+  best: number;
+  passed: boolean;
+  attempts: number;
+}
+type LevelsState = Record<string, LevelProgress>;
+const EMPTY_LEVELS: LevelsState = {};
 
 function prepare(q: HtaQuestion): Prepared {
   const options = shuffle([q.answer, ...q.wrong]);
@@ -43,6 +56,15 @@ function HtaInner({ content }: { content: ContentBundle }) {
     return [...map.entries()];
   }, [all]);
 
+  const levels = useMemo(() => {
+    const map = new Map<number, HtaQuestion[]>();
+    for (const q of all) map.set(q.level, [...(map.get(q.level) ?? []), q]);
+    return [...map.entries()].sort((a, b) => a[0] - b[0]);
+  }, [all]);
+
+  const [progress, setProgress] = useLocalStorage<LevelsState>(STORAGE_KEYS.htaLevels, EMPTY_LEVELS);
+  const [view, setView] = useState<View>("niveles");
+  const [activeLevel, setActiveLevel] = useState<number | null>(null);
   const [stage, setStage] = useState<Stage>("config");
   const [mode, setMode] = useState<Mode>("quiz");
   const [selectedSections, setSelectedSections] = useState<string[]>(() => sections.map(([s]) => s));
@@ -62,8 +84,18 @@ function HtaInner({ content }: { content: ContentBundle }) {
     setSelectedSections((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   }
 
+  function startLevel(level: number) {
+    const qs = levels.find(([l]) => l === level)?.[1] ?? [];
+    setActiveLevel(level);
+    begin(shuffle(qs));
+  }
+
   function start() {
-    const picked = shuffle(pool).slice(0, Math.min(count, pool.length));
+    setActiveLevel(null);
+    begin(shuffle(pool).slice(0, Math.min(count, pool.length)));
+  }
+
+  function begin(picked: HtaQuestion[]) {
     setItems(picked.map(prepare));
     setIndex(0);
     setAnswers([]);
@@ -74,12 +106,37 @@ function HtaInner({ content }: { content: ContentBundle }) {
     setStage("session");
   }
 
+  function finishLevel(correct: number) {
+    if (activeLevel === null || items.length === 0) return;
+    const pct = Math.round((correct / items.length) * 100);
+    setProgress((prev) => {
+      const old = prev[activeLevel];
+      return {
+        ...prev,
+        [activeLevel]: {
+          best: Math.max(old?.best ?? 0, pct),
+          passed: (old?.passed ?? false) || pct >= PASS_PCT,
+          attempts: (old?.attempts ?? 0) + 1,
+        },
+      };
+    });
+  }
+
   function next(finalAnswers?: Answer[]) {
     if (finalAnswers) setAnswers(finalAnswers);
     setSelected(null);
     setRevealed(false);
-    if (index + 1 >= items.length) setStage("results");
+    if (index + 1 >= items.length) {
+      if (finalAnswers && mode === "quiz" && items.length === levelSize(activeLevel)) {
+        finishLevel(finalAnswers.filter((a) => a.selectedIndex === a.item.correctIndex).length);
+      }
+      setStage("results");
+    }
     else setIndex(index + 1);
+  }
+
+  function levelSize(l: number | null) {
+    return levels.find(([x]) => x === l)?.[1].length ?? -1;
   }
 
   function retryMissed() {
@@ -105,31 +162,91 @@ function HtaInner({ content }: { content: ContentBundle }) {
           <h1 className={quiz.title}>Guía HTA 2025 AHA/ACC</h1>
           <p className={quiz.subtitle}>
             {all.length} preguntas extraídas de la guía completa para aprenderla de memoria: recomendaciones con su
-            clase y nivel de evidencia, metas, fármacos, tablas y poblaciones especiales. Elige modo y secciones.
+            clase y nivel de evidencia, metas, fármacos, tablas y poblaciones especiales. Avanza por niveles: el nivel 1 son 60 preguntas de conocimiento base y cada nivel siguiente se desbloquea al aprobar el anterior.
           </p>
         </header>
 
-        <div className={quiz.configCard}>
-          <div className={quiz.fieldGroup}>
-            <span className={quiz.fieldLabel}>Modo</span>
-            <div className={quiz.pillRow}>
-              <button
-                type="button"
-                className={`${quiz.pillButton} ${mode === "quiz" ? quiz.pillButtonActive : ""}`}
-                onClick={() => setMode("quiz")}
-              >
-                📝 Quiz (opción múltiple)
-              </button>
-              <button
-                type="button"
-                className={`${quiz.pillButton} ${mode === "memorizar" ? quiz.pillButtonActive : ""}`}
-                onClick={() => setMode("memorizar")}
-              >
-                🧠 Memorizar (recuerdo activo)
-              </button>
-            </div>
-          </div>
+        <div className={styles.tabs}>
+          <button
+            type="button"
+            className={`${quiz.pillButton} ${view === "niveles" ? quiz.pillButtonActive : ""}`}
+            onClick={() => setView("niveles")}
+          >
+            🏆 Niveles
+          </button>
+          <button
+            type="button"
+            className={`${quiz.pillButton} ${view === "libre" ? quiz.pillButtonActive : ""}`}
+            onClick={() => setView("libre")}
+          >
+            🎛️ Práctica libre
+          </button>
+        </div>
 
+        <div className={quiz.configCard} style={{ marginBottom: "1rem" }}>
+        <div className={quiz.fieldGroup}>
+          <span className={quiz.fieldLabel}>Modo</span>
+          <div className={quiz.pillRow}>
+            <button
+              type="button"
+              className={`${quiz.pillButton} ${mode === "quiz" ? quiz.pillButtonActive : ""}`}
+              onClick={() => setMode("quiz")}
+            >
+              📝 Quiz (opción múltiple)
+            </button>
+            <button
+              type="button"
+              className={`${quiz.pillButton} ${mode === "memorizar" ? quiz.pillButtonActive : ""}`}
+              onClick={() => setMode("memorizar")}
+            >
+              🧠 Memorizar (recuerdo activo)
+            </button>
+          </div>
+        </div>
+
+          {mode === "memorizar" && view === "niveles" && (
+            <span className={styles.stats}>
+              En modo Memorizar repasas el nivel con tarjetas; para aprobar el nivel usa el modo Quiz.
+            </span>
+          )}
+        </div>
+
+        {view === "niveles" && (
+          <div className={styles.levelGrid}>
+            {levels.map(([level, qs], idx) => {
+              const prog = progress[level];
+              const unlocked = idx === 0 || Boolean(progress[levels[idx - 1][0]]?.passed);
+              const label = (sec: string) => sec.match(/^(Tablas?\s[\d y]+|[\d.]+)/)?.[0].trim() ?? sec.slice(0, 14);
+              const title = `${label(qs[0].section)} → ${label(qs[qs.length - 1].section)}`;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  disabled={!unlocked}
+                  className={`${styles.levelCard} ${prog?.passed ? styles.levelDone : ""}`}
+                  onClick={() => startLevel(level)}
+                >
+                  <span className={styles.levelNum}>{unlocked ? (prog?.passed ? "✅" : level) : "🔒"}</span>
+                  <span className={styles.levelBody}>
+                    <strong>
+                      Nivel {level}
+                      {level === 1 ? " · Conocimiento base" : ""}
+                    </strong>
+                    <span className={styles.stats}>
+                      {qs.length} preguntas · {level === 1 ? "lo esencial de la guía" : `secciones ${title}`}
+                    </span>
+                    <span className={styles.stats}>
+                      {prog ? `Mejor: ${prog.best}% · ${prog.attempts} intento(s)` : unlocked ? "Sin intentos" : `Aprueba el nivel ${level - 1} (≥${PASS_PCT}%)`}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {view === "libre" && (
+        <div className={quiz.configCard}>
           <div className={quiz.fieldGroup}>
             <span className={quiz.fieldLabel}>
               Secciones ({selectedSections.length}/{sections.length}) · {pool.length} preguntas
@@ -182,6 +299,7 @@ function HtaInner({ content }: { content: ContentBundle }) {
             Comenzar →
           </button>
         </div>
+        )}
       </div>
     );
   }
@@ -325,6 +443,16 @@ function HtaInner({ content }: { content: ContentBundle }) {
         {good} de {total} {mode === "quiz" ? "respuestas correctas" : "tarjetas dominadas"}
       </p>
       <div className={quiz.resultsActions}>
+        {mode === "quiz" && activeLevel !== null && items.length === levelSize(activeLevel) && (
+          <span className={styles.stats}>
+            {pct >= PASS_PCT ? `🎉 ¡Nivel ${activeLevel} aprobado!` : `Necesitas ${PASS_PCT}% para aprobar el nivel.`}
+          </span>
+        )}
+        {mode === "quiz" && activeLevel !== null && items.length === levelSize(activeLevel) && pct >= PASS_PCT && levelSize(activeLevel + 1) > 0 && (
+          <button type="button" className={quiz.nextButton} onClick={() => startLevel(activeLevel + 1)}>
+            ➡️ Nivel {activeLevel + 1}
+          </button>
+        )}
         {missedCount > 0 && (
           <button type="button" className={quiz.nextButton} onClick={retryMissed}>
             🎯 Repasar las {missedCount} falladas

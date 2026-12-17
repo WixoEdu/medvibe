@@ -147,6 +147,8 @@ export interface StudyPlanDay {
 /** Pregunta de la Guía HTA 2025. Las opciones se barajan en el cliente. */
 export interface HtaQuestion {
   id: string;
+  /** Nivel de estudio (1 = base). */
+  level: number;
   /** Sección de la guía, ej. "5.2.4 Tratamiento farmacológico". */
   section: string;
   stem: string;

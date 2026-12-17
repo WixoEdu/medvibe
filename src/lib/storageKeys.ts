@@ -3,6 +3,7 @@ export const STORAGE_KEYS = {
   quizHistory: "medvibe:quiz-history",
   flashcardLeitner: "medvibe:leitner:flashcards",
   gameScores: "medvibe:game-scores",
+  htaLevels: "medvibe:hta-levels",
 } as const;
 
 export interface QuizAttempt {
