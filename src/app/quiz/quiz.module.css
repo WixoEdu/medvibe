@@ -392,3 +392,113 @@
 .exitButton:hover {
   color: var(--color-text);
 }
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stepItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stepItem:not(:last-child)::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  margin-left: 0.25rem;
+  background: var(--color-border-strong);
+}
+
+.stepDot {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--color-surface-alt);
+}
+
+.stepCurrent {
+  color: var(--color-text);
+}
+
+.stepCurrent .stepDot,
+.stepDone .stepDot {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.stepHint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.modeGrid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.modeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.modeCard span {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.modeCardActive {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+.stepActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stepActions .startButton {
+  align-self: auto;
+}
+
+.backButton {
+  padding: 0.8rem 1.3rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .stepItem:not(.stepCurrent) .stepLabel {
+    display: none;
+  }
+}

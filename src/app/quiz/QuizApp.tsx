@@ -16,6 +16,7 @@ import { Glyph } from "@/components/ui/Icon";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const COUNT_OPTIONS = [10, 20, 30];
+const STEPS = ["Áreas", "Cantidad", "Modo"];
 const SECONDS_PER_QUESTION_EXAM = 72; // ritmo aproximado ENAM (~1.2 min/pregunta)
 
 type Mode = "practica" | "examen";
@@ -39,6 +40,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
   const [selectedTopics, setSelectedTopics] = useState<TopicId[]>(
     presetTopic && getTopic(presetTopic) ? [presetTopic] : content.topics.map((t) => t.id)
   );
+  const [step, setStep] = useState(0);
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<Mode>("practica");
 
@@ -124,6 +126,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
   }
 
   function restart() {
+    setStep(0);
     setStage("config");
   }
 
@@ -134,88 +137,137 @@ function QuizInner({ content }: { content: ContentBundle }) {
           <h1 className={styles.title}>Quiz estilo caso clínico</h1>
           <p className={styles.subtitle}>
             Preguntas de opción múltiple con retroalimentación y fuente citada, al estilo de reactivos del
-            Examen de Oposición Nacional. Elige tus temas, cantidad y modo de práctica.
+            Examen de Oposición Nacional. Configura tu quiz en tres pasos.
           </p>
         </header>
 
         <div className={styles.configCard}>
-          <div className={styles.fieldGroup}>
-            <span className={styles.fieldLabel}>Áreas a incluir</span>
-            <div className={styles.topicOptions}>
-              {content.topics.map((topic) => {
-                const active = selectedTopics.includes(topic.id);
-                return (
-                  <label
-                    key={topic.id}
-                    className={`${styles.topicOption} ${active ? styles.topicOptionActive : ""}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={active}
-                      onChange={() => toggleTopic(topic.id)}
-                      style={{ accentColor: topic.color }}
-                    />
-                    <Glyph e={topic.icon} /> {topic.shortName}
-                  </label>
-                );
-              })}
+          <ol className={styles.stepper} aria-label="Pasos">
+            {STEPS.map((label, i) => (
+              <li
+                key={label}
+                className={`${styles.stepItem} ${i === step ? styles.stepCurrent : ""} ${i < step ? styles.stepDone : ""}`}
+                aria-current={i === step ? "step" : undefined}
+              >
+                <span className={styles.stepDot}>{i < step ? <Icon name="check" size={16} /> : i + 1}</span>
+                <span className={styles.stepLabel}>{label}</span>
+              </li>
+            ))}
+          </ol>
+
+          {step === 0 && (
+            <div className={styles.fieldGroup}>
+              <span className={styles.fieldLabel}>¿Qué áreas quieres incluir?</span>
+              <div className={styles.topicOptions}>
+                {content.topics.map((topic) => {
+                  const active = selectedTopics.includes(topic.id);
+                  return (
+                    <label
+                      key={topic.id}
+                      className={`${styles.topicOption} ${active ? styles.topicOptionActive : ""}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={active}
+                        onChange={() => toggleTopic(topic.id)}
+                        style={{ accentColor: topic.color }}
+                      />
+                      <Glyph e={topic.icon} /> {topic.shortName}
+                    </label>
+                  );
+                })}
+              </div>
+              {selectedTopics.length === 0 ? (
+                <span className={styles.warnText}>Selecciona al menos un área.</span>
+              ) : (
+                <span className={styles.stepHint}>{pool.length} preguntas disponibles en las áreas elegidas.</span>
+              )}
             </div>
-            {selectedTopics.length === 0 && (
-              <span className={styles.warnText}>Selecciona al menos un área.</span>
+          )}
+
+          {step === 1 && (
+            <div className={styles.fieldGroup}>
+              <span className={styles.fieldLabel}>¿Cuántas preguntas quieres responder?</span>
+              <div className={styles.pillRow}>
+                {COUNT_OPTIONS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    className={`${styles.pillButton} ${count === c ? styles.pillButtonActive : ""}`}
+                    onClick={() => setCount(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={`${styles.pillButton} ${count >= pool.length ? styles.pillButtonActive : ""}`}
+                  onClick={() => setCount(pool.length)}
+                >
+                  Todas ({pool.length})
+                </button>
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className={styles.fieldGroup}>
+              <span className={styles.fieldLabel}>¿En qué modo quieres practicar?</span>
+              <div className={styles.modeGrid}>
+                <button
+                  type="button"
+                  className={`${styles.modeCard} ${mode === "practica" ? styles.modeCardActive : ""}`}
+                  onClick={() => setMode("practica")}
+                >
+                  <Glyph e="📖" size={22} />
+                  <strong>Práctica</strong>
+                  <span>Ves si acertaste y la explicación después de cada pregunta.</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.modeCard} ${mode === "examen" ? styles.modeCardActive : ""}`}
+                  onClick={() => setMode("examen")}
+                >
+                  <Glyph e="⏱" size={22} />
+                  <strong>Examen</strong>
+                  <span>Contrarreloj, con la retroalimentación al final.</span>
+                </button>
+              </div>
+              <span className={styles.stepHint}>
+                {Math.min(count, pool.length)} preguntas · {selectedTopics.length}{" "}
+                {selectedTopics.length === 1 ? "área" : "áreas"} · modo {mode === "practica" ? "práctica" : "examen"}
+              </span>
+            </div>
+          )}
+
+          <div className={styles.stepActions}>
+            {step > 0 ? (
+              <button type="button" className={styles.backButton} onClick={() => setStep(step - 1)}>
+                ← Atrás
+              </button>
+            ) : (
+              <span />
+            )}
+            {step < STEPS.length - 1 ? (
+              <button
+                type="button"
+                className={styles.startButton}
+                disabled={step === 0 && selectedTopics.length === 0}
+                onClick={() => setStep(step + 1)}
+              >
+                Siguiente →
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={styles.startButton}
+                disabled={selectedTopics.length === 0 || pool.length === 0}
+                onClick={startQuiz}
+              >
+                Comenzar quiz →
+              </button>
             )}
           </div>
-
-          <div className={styles.fieldGroup}>
-            <span className={styles.fieldLabel}>Cantidad de preguntas</span>
-            <div className={styles.pillRow}>
-              {COUNT_OPTIONS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  className={`${styles.pillButton} ${count === c ? styles.pillButtonActive : ""}`}
-                  onClick={() => setCount(c)}
-                >
-                  {c}
-                </button>
-              ))}
-              <button
-                type="button"
-                className={`${styles.pillButton} ${count >= pool.length ? styles.pillButtonActive : ""}`}
-                onClick={() => setCount(pool.length)}
-              >
-                Todas ({pool.length})
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.fieldGroup}>
-            <span className={styles.fieldLabel}>Modo</span>
-            <div className={styles.pillRow}>
-              <button
-                type="button"
-                className={`${styles.pillButton} ${mode === "practica" ? styles.pillButtonActive : ""}`}
-                onClick={() => setMode("practica")}
-              >
-                <Glyph e="📖" /> Práctica (feedback inmediato)
-              </button>
-              <button
-                type="button"
-                className={`${styles.pillButton} ${mode === "examen" ? styles.pillButtonActive : ""}`}
-                onClick={() => setMode("examen")}
-              >
-                <Glyph e="⏱" /> Examen (contrarreloj, feedback al final)
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className={styles.startButton}
-            disabled={selectedTopics.length === 0 || pool.length === 0}
-            onClick={startQuiz}
-          >
-            Comenzar quiz →
-          </button>
         </div>
       </div>
     );
