@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import QuizApp from "./QuizApp";
 
 export const metadata: Metadata = {
-  title: "Quiz | MedVibe",
+  title: "Quiz | Medvibe",
 };
 
 export default function QuizPage() {

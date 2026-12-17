@@ -50,7 +50,7 @@ export function useLeitnerState() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
-          console.error("[MedVibe] No se pudo cargar el progreso de flashcards:", error.message);
+          console.error("[Medvibe] No se pudo cargar el progreso de flashcards:", error.message);
           setRemote({});
           return;
         }
@@ -83,7 +83,7 @@ export function useLeitnerState() {
               { onConflict: "user_id,card_id" }
             )
             .then(({ error }) => {
-              if (error) console.error("[MedVibe] No se pudo guardar el repaso de la tarjeta:", error.message);
+              if (error) console.error("[Medvibe] No se pudo guardar el repaso de la tarjeta:", error.message);
             });
 
           return { ...base, [cardId]: updated };

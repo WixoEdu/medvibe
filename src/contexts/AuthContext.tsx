@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           .from("login_events")
           .insert({ user_id: session.user.id })
           .then(({ error }) => {
-            if (error) console.error("[MedVibe] No se pudo registrar el inicio de sesión:", error.message);
+            if (error) console.error("[Medvibe] No se pudo registrar el inicio de sesión:", error.message);
           });
       }
     });
@@ -97,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
-          console.error("[MedVibe] No se pudo cargar el perfil:", error.message);
+          console.error("[Medvibe] No se pudo cargar el perfil:", error.message);
           setProfile(null);
           return;
         }

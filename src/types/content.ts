@@ -1,9 +1,9 @@
 /**
- * Esquema central de contenido de MedVibe.
+ * Esquema central de contenido de Medvibe.
  *
  * Todo el contenido de estudio (preguntas, flashcards, nemotecnias y tablas)
  * debe pertenecer a uno de los TOPIC_IDS definidos abajo. Este es el
- * "temario cerrado" de MedVibe, que cubre dos exámenes distintos del
+ * "temario cerrado" de Medvibe, que cubre dos exámenes distintos del
  * proceso USAC/UNADE (Guatemala):
  *   - Las 5 áreas clínicas del Examen de Oposición Nacional de Primera
  *     Especialidad de Medicina (residencia, para médicos ya graduados):
@@ -45,7 +45,7 @@ export interface Topic {
   icon: string;
   /**
    * Peso aproximado en el examen, según boletines públicos. Opcional: no
-   * todos los exámenes de MedVibe reportan una distribución de preguntas
+   * todos los exámenes de Medvibe reportan una distribución de preguntas
    * comparable (ej. "ciencias-basicas" es un examen de admisión distinto,
    * sin la misma referencia de 180 preguntas del examen de residencia). Si
    * no aplica, se omite y la UI no muestra la barra de peso.

@@ -80,7 +80,7 @@ export default function ActualizarContrasenaPage() {
           </span>
           <h1 className={styles.title}>Contraseña actualizada</h1>
         </header>
-        <p className={styles.successBox}>Tu contraseña se actualizó correctamente. Te llevamos a MedVibe…</p>
+        <p className={styles.successBox}>Tu contraseña se actualizó correctamente. Te llevamos a Medvibe…</p>
       </>
     );
   }

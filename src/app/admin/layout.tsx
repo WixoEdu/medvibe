@@ -5,7 +5,7 @@ import styles from "./admin.module.css";
 import { Glyph } from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
-  title: "Administración | MedVibe",
+  title: "Administración | Medvibe",
 };
 
 const ADMIN_LINKS = [

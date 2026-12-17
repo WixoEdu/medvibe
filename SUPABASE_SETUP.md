@@ -1,6 +1,6 @@
 # Configurar cuentas de usuario (Supabase)
 
-MedVibe usa [Supabase](https://supabase.com) para dos cosas a la vez:
+Medvibe usa [Supabase](https://supabase.com) para dos cosas a la vez:
 **autenticación** (registro, login, recuperación de contraseña por correo) y
 **base de datos** (guardar el progreso de cada usuario: historial de quiz,
 cajas de flashcards y puntajes de juegos).
@@ -104,7 +104,7 @@ Con esto, en tu app desplegada:
   que impiden que un usuario lea o escriba filas de otro usuario aunque
   tenga esa clave.
 - Nunca expongas la `service_role key` en el código del frontend ni la
-  subas al repositorio. MedVibe no la usa en ninguna parte: el panel de
+  subas al repositorio. Medvibe no la usa en ninguna parte: el panel de
   administrador (ver sección 7) funciona enteramente con la `anon key` más
   políticas RLS, no con la `service_role key`.
 
@@ -139,4 +139,4 @@ registro, fecha de última conexión, número de conexiones, y el progreso de
 estudio (intentos de quiz, flashcards repasadas, puntajes de juegos) que
 cada usuario ya genera al usar la app — nada más. No se recolecta
 ubicación, dirección IP, dispositivo, ni ningún dato de navegación fuera de
-MedVibe. Los usuarios ven este alcance explicado en `/comentarios`.
+Medvibe. Los usuarios ven este alcance explicado en `/comentarios`.

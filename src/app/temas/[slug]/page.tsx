@@ -6,7 +6,7 @@ import TemaApp from "./TemaApp";
 // después de verificar la sesión, para que no quede embebido en el HTML/JS
 // estático de visitantes sin cuenta.
 export const metadata: Metadata = {
-  title: "Tema | MedVibe",
+  title: "Tema | Medvibe",
 };
 
 export default async function TemaPage({ params }: { params: Promise<{ slug: string }> }) {

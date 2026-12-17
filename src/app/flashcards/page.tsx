@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import FlashcardsApp from "./FlashcardsApp";
 
 export const metadata: Metadata = {
-  title: "Flashcards | MedVibe",
+  title: "Flashcards | Medvibe",
 };
 
 export default function FlashcardsPage() {
