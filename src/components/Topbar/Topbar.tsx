@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import Breadcrumbs from "./Breadcrumbs";
+import SessionClock from "./SessionClock";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import styles from "./Topbar.module.css";
 import Icon, { Glyph } from "@/components/ui/Icon";
@@ -32,6 +33,11 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       <Breadcrumbs />
       <div className={styles.spacer} />
       <div className={styles.authSection}>
+        <SessionClock />
+        <button type="button" className={styles.inboxButton} aria-label="Bandeja de entrada" title="Bandeja de entrada (próximamente)">
+          <Icon name="inbox" size={20} />
+          <span className={styles.inboxDot} aria-hidden="true" />
+        </button>
         <ThemeToggle />
         {!loading &&
           (user ? (
@@ -46,11 +52,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
                 Salir
               </button>
             </>
-          ) : (
-            <Link href="/login" className={styles.loginButton}>
-              Iniciar sesión
-            </Link>
-          ))}
+          ) : null)}
       </div>
     </header>
   );
