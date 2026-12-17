@@ -4,7 +4,7 @@
 
 .title {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtitle {
@@ -32,7 +32,7 @@
 }
 
 .fieldLabel {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 
@@ -95,8 +95,8 @@
   padding: 0.8rem 1.6rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: white;
-  font-weight: 800;
+  color: var(--color-on-primary);
+  font-weight: 600;
   font-size: 0.95rem;
   border: none;
   cursor: pointer;
@@ -125,13 +125,13 @@
 
 .progressText {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .boxTag {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-pill);
   background: var(--color-surface-alt);
@@ -176,7 +176,7 @@
 
 .cardEyebrow {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
@@ -207,7 +207,7 @@
   flex: 1;
   padding: 0.85rem;
   border-radius: var(--radius-pill);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.9rem;
   border: none;
   cursor: pointer;

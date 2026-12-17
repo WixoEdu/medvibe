@@ -25,7 +25,7 @@
 }
 
 .cardTitle {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.02rem;
 }
 
@@ -59,7 +59,7 @@
 
 .table th {
   background: var(--color-surface-alt);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;

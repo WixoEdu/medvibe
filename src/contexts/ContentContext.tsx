@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "./AuthContext";
 import { supabase } from "@/lib/supabase/client";
-import type { Topic, QuizQuestion, Flashcard, Mnemonic, ReferenceTable, StudyPlanDay } from "@/types/content";
+import type { Topic, QuizQuestion, Flashcard, Mnemonic, ReferenceTable, StudyPlanDay, HtaQuestion } from "@/types/content";
 // Importar el tipo (no el arreglo de datos) es seguro: TypeScript borra los
 // `type`-imports al compilar, así que esto no mete las palabras del ahorcado
 // en el bundle del cliente.
@@ -17,6 +17,7 @@ export interface ContentBundle {
   tables: ReferenceTable[];
   hangmanWords: HangmanWord[];
   studyPlan: StudyPlanDay[];
+  htaQuestions: HtaQuestion[];
 }
 
 interface ContentContextValue {

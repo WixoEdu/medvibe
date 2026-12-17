@@ -9,7 +9,7 @@
 
 .title {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtitle {
@@ -49,7 +49,7 @@
 
 .label {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .select,
@@ -81,8 +81,8 @@
   padding: 0.7rem 1.5rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: white;
-  font-weight: 800;
+  color: var(--color-on-primary);
+  font-weight: 600;
   font-size: 0.9rem;
   border: none;
   cursor: pointer;
@@ -121,7 +121,7 @@
 
 .sectionTitle {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.9rem;
 }
 
@@ -149,7 +149,7 @@
 
 .typeBadge {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   background: var(--color-surface-alt);
   border-radius: var(--radius-pill);
@@ -159,7 +159,7 @@
 .statusBadge {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
 }

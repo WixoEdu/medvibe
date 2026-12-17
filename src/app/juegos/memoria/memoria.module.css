@@ -4,7 +4,7 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtitle {
@@ -28,7 +28,7 @@
   display: flex;
   gap: 0.75rem;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
 }
 
@@ -44,22 +44,22 @@
   border: none;
   background: var(--color-surface-alt);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .pillButtonActive {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .startButton {
   padding: 0.8rem 1.6rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: white;
-  font-weight: 800;
+  color: var(--color-on-primary);
+  font-weight: 600;
   font-size: 0.9rem;
   border: none;
   cursor: pointer;
@@ -115,13 +115,13 @@
   padding: 0.5rem;
   text-align: center;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 
 .tileFaceDown {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
   font-size: 1.3rem;
 }
 

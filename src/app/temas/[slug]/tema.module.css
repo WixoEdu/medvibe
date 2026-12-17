@@ -25,7 +25,7 @@
 
 .title {
   font-size: 1.7rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .description {
@@ -67,7 +67,7 @@
   gap: 0.4rem;
   padding: 0.7rem 1.15rem;
   border-radius: var(--radius-pill);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.86rem;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
@@ -81,7 +81,7 @@
 
 .actionButtonPrimary {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .actionButtonPrimary:hover {
@@ -102,12 +102,12 @@
 
 .sectionTitle {
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .sectionLink {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
 }
 

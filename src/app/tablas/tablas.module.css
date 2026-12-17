@@ -4,7 +4,7 @@
 
 .title {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtitle {
@@ -28,14 +28,14 @@
   border: none;
   background: var(--color-surface-alt);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .pillButtonActive {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .list {

@@ -19,7 +19,7 @@
 
 .value {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-text);
   line-height: 1.1;
@@ -50,7 +50,7 @@
 
 .syncLink {
   color: var(--color-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .syncLink:hover {

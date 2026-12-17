@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { TOPICS, ALL_QUESTIONS, ALL_FLASHCARDS, ALL_MNEMONICS, ALL_TABLES } from "@/content";
 import { HANGMAN_WORDS } from "@/content/games/hangmanWords";
+import { HTA_QUESTIONS } from "@/content/guides/hta2025";
 import { STUDY_PLAN } from "@/content/studyPlan";
 
 /**
@@ -60,6 +61,7 @@ export async function GET(request: Request) {
       tables: ALL_TABLES,
       hangmanWords: HANGMAN_WORDS,
       studyPlan: STUDY_PLAN,
+      htaQuestions: HTA_QUESTIONS,
     },
     { headers: { "Cache-Control": "private, no-store" } }
   );
