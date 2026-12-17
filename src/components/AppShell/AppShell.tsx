@@ -23,19 +23,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     else root.removeAttribute("data-sidebar");
   }, [sidebarMode]);
 
-  function handleMenuButton() {
-    if (window.matchMedia("(min-width: 960px)").matches) {
-      setSidebarMode(sidebarMode === "collapsed" ? "expanded" : "collapsed");
-    } else {
-      setMenuOpen((open) => !open);
-    }
+  function toggleCollapsed() {
+    setSidebarMode(sidebarMode === "collapsed" ? "expanded" : "collapsed");
   }
 
   return (
     <div className={styles.shell}>
-      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} onToggleCollapse={toggleCollapsed} />
       <div className={styles.content}>
-        <Topbar onMenuClick={handleMenuButton} />
+        <Topbar onMenuClick={() => setMenuOpen((open) => !open)} />
         <main className={styles.main}>
           <AuthGate>{children}</AuthGate>
         </main>

@@ -17,7 +17,15 @@ const LINKS = [
   { href: "/plan-15-dias", label: "Plan 15 días", icon: "calendar" },
 ];
 
-export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function Sidebar({
+  open,
+  onClose,
+  onToggleCollapse,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onToggleCollapse: () => void;
+}) {
   const pathname = usePathname();
   const { user, isAdmin } = useAuth();
 
@@ -36,15 +44,26 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
     <>
       {open && <div className={styles.scrim} onClick={onClose} aria-hidden="true" />}
       <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}>
-        <Link href="/" className={styles.brand} onClick={onClose}>
-          <span className={styles.brandMark} aria-hidden="true">
-            <Icon name="heart" size={20} fill />
-          </span>
-          <span className={styles.brandText}>
-            MedVibe
-            <span className={styles.brandSub}>Oposición Guatemala</span>
-          </span>
-        </Link>
+        <div className={styles.head}>
+          <Link href="/" className={styles.brand} onClick={onClose}>
+            <span className={styles.brandMark} aria-hidden="true">
+              <Icon name="heart" size={20} fill />
+            </span>
+            <span className={styles.brandText}>
+              MedVibe
+              <span className={styles.brandSub}>Oposición Guatemala</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            className={styles.collapseButton}
+            onClick={onToggleCollapse}
+            aria-label="Colapsar o expandir el menú"
+            title="Colapsar o expandir el menú"
+          >
+            <Icon name="panel" size={20} />
+          </button>
+        </div>
         <nav className={styles.nav} aria-label="Navegación principal">
           {links.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
