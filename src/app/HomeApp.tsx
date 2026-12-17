@@ -43,7 +43,10 @@ export default function HomeApp() {
   return (
     <div>
       <section className={styles.hero}>
-        <h1 className={styles.title}>Prepárate para tu residencia médica en Guatemala</h1>
+        <h1 className={styles.title}>
+          <span>Prepárate para tu residencia</span>
+          <span>médica en Guatemala</span>
+        </h1>
         <p className={styles.subtitle}>
           Medvibe organiza tu estudio por las áreas troncales del examen: Medicina Interna, Cirugía,
           Pediatría, Ginecología-Obstetricia y Salud Pública. Practica con quiz, flashcards, juegos y
@@ -74,7 +77,7 @@ export default function HomeApp() {
               </p>
             )}
             <Link href="/quiz" className={styles.quizButton}>
-              {started ? "Continuar practicando" : "Empezar quiz"} <Icon name="arrow" size={18} />
+              {started ? "Continuar estudiando" : "Empezar a estudiar"} <Icon name="arrow" size={18} />
             </Link>
           </article>
         </div>
