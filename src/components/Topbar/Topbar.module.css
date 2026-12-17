@@ -134,3 +134,7 @@
 :global(:root[data-focus="true"]) .brandMobile {
   display: none;
 }
+
+:global(:root[data-focus="true"]) .header > nav {
+  display: none;
+}

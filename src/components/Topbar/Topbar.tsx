@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import Breadcrumbs from "./Breadcrumbs";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import styles from "./Topbar.module.css";
 import Icon, { Glyph } from "@/components/ui/Icon";
@@ -28,6 +29,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
         </span>
         MedVibe
       </Link>
+      <Breadcrumbs />
       <div className={styles.spacer} />
       <div className={styles.authSection}>
         <ThemeToggle />
