@@ -48,7 +48,7 @@
 }
 
 .answerBox {
-  background: var(--color-accent-soft);
+  background: var(--color-primary-soft);
   border-radius: var(--radius-md);
   padding: 1rem 1.1rem;
 }

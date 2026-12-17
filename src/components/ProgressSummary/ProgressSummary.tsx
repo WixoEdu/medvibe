@@ -90,7 +90,7 @@ export default function ProgressSummary() {
       {history.length > 0 && (
         <div className={styles.panel}>
           <h3 className={styles.panelTitle}>Precisión por día</h3>
-          <LineChart series={[{ name: "Aciertos", color: "var(--color-accent)", points: accuracy }]} unit="%" min={0} max={100} />
+          <LineChart series={[{ name: "Aciertos", color: "var(--color-primary)", points: accuracy }]} unit="%" min={0} max={100} />
         </div>
       )}
 

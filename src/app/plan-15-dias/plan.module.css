@@ -57,12 +57,12 @@
 }
 
 .actionButtonPrimary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .actionButtonPrimary:hover {
-  background: var(--color-primary-hover);
+  background: var(--color-accent-hover);
 }
 
 .progressBlock {

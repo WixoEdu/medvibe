@@ -166,6 +166,6 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-accent);
   border: 2px solid var(--color-surface);
 }
