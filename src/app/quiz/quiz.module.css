@@ -1,5 +1,6 @@
 .pageHeader {
   margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .title {
@@ -13,6 +14,8 @@
   color: var(--color-text-muted);
   font-size: 0.92rem;
   max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
   line-height: 1.55;
 }
 
@@ -30,22 +33,29 @@
 .fieldGroup {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 0.6rem;
 }
 
+.fieldGroup > * { max-width: 100%; }
+
 .fieldLabel {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
 }
 
 .topicOptions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.55rem;
 }
 
 .topicOption {
   display: flex;
+  flex: 0 1 220px;
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 0.85rem;
@@ -66,6 +76,7 @@
 .pillRow {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
@@ -395,6 +406,7 @@
 
 .stepper {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 0.75rem;
   list-style: none;
@@ -452,7 +464,8 @@
 .modeCard {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 0.4rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--color-border-strong);

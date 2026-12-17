@@ -20,10 +20,14 @@ const STUDY: NavLink[] = [
   { href: "/guia-hta", label: "Guía HTA 2025", icon: "pulse" },
 ];
 
-/** Complementos que apoyan al quiz. */
-const REINFORCE: NavLink[] = [
+/** Práctica ligera e interactiva. */
+const PRACTICE: NavLink[] = [
   { href: "/flashcards", label: "Flashcards", icon: "cards" },
   { href: "/juegos", label: "Juegos", icon: "gamepad" },
+];
+
+/** Material de consulta: se lee, no genera resultados. */
+const LIBRARY: NavLink[] = [
   { href: "/nemotecnias", label: "Nemotecnias", icon: "brain" },
   { href: "/tablas", label: "Tablas", icon: "table" },
   { href: "/plan-15-dias", label: "Plan 15 días", icon: "calendar" },
@@ -108,8 +112,11 @@ export default function Sidebar({
           {renderLink(STUDY[0], "primary")}
           {renderLink(STUDY[1])}
 
-          <span className={styles.groupLabel}>Refuerzo</span>
-          {REINFORCE.map((l) => renderLink(l, "secondary"))}
+          <span className={styles.groupLabel}>Practicar</span>
+          {PRACTICE.map((l) => renderLink(l, "secondary"))}
+
+          <span className={styles.groupLabel}>Biblioteca</span>
+          {LIBRARY.map((l) => renderLink(l, "secondary"))}
 
           {account.length > 0 && (
             <>

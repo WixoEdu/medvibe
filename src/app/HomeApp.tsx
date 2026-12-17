@@ -5,14 +5,26 @@ import { useQuizHistory } from "@/lib/progress/useQuizHistory";
 import Icon, { Glyph } from "@/components/ui/Icon";
 import styles from "./page.module.css";
 
-/** Complementos que apoyan al quiz. */
-const REINFORCE = [
+type Card = { icon: string; title: string; desc: string; href: string };
+
+/** Práctica ligera e interactiva. */
+const PRACTICE: Card[] = [
   {
     icon: "🃏",
     title: "Flashcards",
     desc: "Repasa con repetición espaciada lo que más te cuesta del quiz.",
     href: "/flashcards",
   },
+  {
+    icon: "🎮",
+    title: "Juegos",
+    desc: "Memoria, Contrarreloj y Ahorcado médico para repasar sin aburrirte.",
+    href: "/juegos",
+  },
+];
+
+/** Material de consulta: se lee y se aprende, sin resultados. */
+const LIBRARY: Card[] = [
   {
     icon: "🧠",
     title: "Nemotecnias",
@@ -26,12 +38,30 @@ const REINFORCE = [
     href: "/tablas",
   },
   {
-    icon: "🎮",
-    title: "Juegos",
-    desc: "Memoria, Contrarreloj y Ahorcado médico para repasar sin aburrirte.",
-    href: "/juegos",
+    icon: "🗓",
+    title: "Plan de 15 días",
+    desc: "Calendario de estudio para organizar tu repaso día a día.",
+    href: "/plan-15-dias",
   },
 ];
+
+function CardGrid({ cards }: { cards: Card[] }) {
+  return (
+    <div className={styles.reinforceGrid}>
+      {cards.map((f) => (
+        <Link key={f.href} href={f.href} className={styles.reinforceCard}>
+          <span className={styles.reinforceIcon} aria-hidden="true">
+            <Glyph e={f.icon} size={18} />
+          </span>
+          <span>
+            <span className={styles.featureTitle}>{f.title}</span>
+            <span className={styles.featureDesc}>{f.desc}</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default function HomeApp() {
   const { history, hydrated } = useQuizHistory();
@@ -85,22 +115,18 @@ export default function HomeApp() {
 
       <section className={styles.section}>
         <div className={styles.sectionHeaderCentered}>
-          <h2 className={styles.sectionTitle}>Para reforzar tu estudio</h2>
-          <p className={styles.sectionLead}>Complementos que te ayudan a fijar lo que practicas en el quiz.</p>
+          <h2 className={styles.sectionTitle}>Practica</h2>
+          <p className={styles.sectionLead}>Actividades interactivas para fijar lo que ves en el quiz.</p>
         </div>
-        <div className={styles.reinforceGrid}>
-          {REINFORCE.map((f) => (
-            <Link key={f.href} href={f.href} className={styles.reinforceCard}>
-              <span className={styles.reinforceIcon} aria-hidden="true">
-                <Glyph e={f.icon} size={18} />
-              </span>
-              <span>
-                <span className={styles.featureTitle}>{f.title}</span>
-                <span className={styles.featureDesc}>{f.desc}</span>
-              </span>
-            </Link>
-          ))}
+        <CardGrid cards={PRACTICE} />
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHeaderCentered}>
+          <h2 className={styles.sectionTitle}>Biblioteca</h2>
+          <p className={styles.sectionLead}>Material de consulta para leer, repasar y aprender a tu ritmo.</p>
         </div>
+        <CardGrid cards={LIBRARY} />
       </section>
     </div>
   );
