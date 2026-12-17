@@ -143,3 +143,17 @@ export interface StudyPlanDay {
   /** Minutos estimados de estudio activo para ese día. */
   estimatedMinutes: number;
 }
+
+/** Pregunta de la Guía HTA 2025. Las opciones se barajan en el cliente. */
+export interface HtaQuestion {
+  id: string;
+  /** Sección de la guía, ej. "5.2.4 Tratamiento farmacológico". */
+  section: string;
+  stem: string;
+  /** Respuesta correcta. */
+  answer: string;
+  /** Tres distractores. */
+  wrong: [string, string, string];
+  explanation: string;
+  source: Source;
+}
