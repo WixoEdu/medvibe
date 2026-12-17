@@ -21,6 +21,9 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
   const pathname = usePathname();
   const { user, isAdmin } = useAuth();
 
+  const displayName = user?.email ? user.email.split("@")[0] : "Invitado";
+  const initial = displayName.charAt(0).toUpperCase();
+
   const links = user
     ? [
         ...LINKS,
@@ -49,17 +52,47 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
               <Link
                 key={link.href}
                 href={link.href}
+                title={link.label}
                 className={`${styles.link} ${active ? styles.linkActive : ""}`}
                 onClick={onClose}
               >
                 <span className={styles.linkIcon} aria-hidden="true">
                   <Icon name={link.icon} size={17} />
                 </span>
-                {link.label}
+                <span className={styles.linkLabel}>{link.label}</span>
               </Link>
             );
           })}
         </nav>
+        <div className={styles.footer}>
+          <div className={styles.utilList}>
+            <button type="button" className={styles.utilItem} title="Próximamente">
+              <Icon name="bell" size={20} />
+              <span className={styles.utilLabel}>Notificaciones</span>
+              <span className={styles.badge}>3</span>
+            </button>
+            <button type="button" className={styles.utilItem} title="Próximamente">
+              <Icon name="gear" size={20} />
+              <span className={styles.utilLabel}>Ajustes</span>
+            </button>
+            <button type="button" className={styles.utilItem} title="Próximamente">
+              <Icon name="help" size={20} />
+              <span className={styles.utilLabel}>Ayuda</span>
+            </button>
+          </div>
+          <div className={styles.profile}>
+            <span className={styles.avatarRing} aria-hidden="true">
+              <span className={styles.avatar}>{initial}</span>
+            </span>
+            <span className={styles.profileText}>
+              <strong className={styles.profileName}>{displayName}</strong>
+              <span className={styles.profileRole}>{user ? "Estudiante · MedVibe" : "Modo invitado"}</span>
+            </span>
+            <button type="button" className={styles.profileMenu} aria-label="Más opciones" title="Próximamente">
+              <Icon name="dots" size={18} sw={2.5} />
+            </button>
+          </div>
+        </div>
       </aside>
     </>
   );
