@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import styles from "./Topbar.module.css";
 
 export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
@@ -28,6 +29,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       </Link>
       <div className={styles.spacer} />
       <div className={styles.authSection}>
+        <ThemeToggle />
         {!loading &&
           (user ? (
             <>

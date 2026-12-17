@@ -29,7 +29,7 @@
 
 .title {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtitle {
@@ -52,7 +52,7 @@
 
 .label {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .input {
@@ -74,8 +74,8 @@
   padding: 0.8rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: white;
-  font-weight: 800;
+  color: var(--color-on-primary);
+  font-weight: 600;
   font-size: 0.92rem;
   border: none;
   cursor: pointer;

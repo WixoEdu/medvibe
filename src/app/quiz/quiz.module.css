@@ -4,7 +4,7 @@
 
 .title {
   font-size: 1.65rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -34,7 +34,7 @@
 }
 
 .fieldLabel {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.9rem;
 }
 
@@ -75,14 +75,14 @@
   border: none;
   background: var(--color-surface-alt);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .pillButtonActive {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .startButton {
@@ -90,8 +90,8 @@
   padding: 0.8rem 1.6rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: white;
-  font-weight: 800;
+  color: var(--color-on-primary);
+  font-weight: 600;
   font-size: 0.95rem;
   border: none;
   cursor: pointer;
@@ -129,13 +129,13 @@
 
 .progressText {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .timer {
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
   background: var(--color-surface-alt);
@@ -179,7 +179,7 @@
 
 .subtopicTag {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   background: var(--color-surface-alt);
   padding: 0.25rem 0.65rem;
@@ -227,7 +227,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.78rem;
   box-shadow: var(--shadow-sm);
 }
@@ -261,7 +261,7 @@
 }
 
 .feedbackHeading {
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.35rem;
 }
 
@@ -285,8 +285,8 @@
   border-radius: var(--radius-pill);
   border: none;
   background: var(--color-primary);
-  color: white;
-  font-weight: 700;
+  color: var(--color-on-primary);
+  font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
@@ -350,7 +350,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.4rem;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.88rem;
 }
 

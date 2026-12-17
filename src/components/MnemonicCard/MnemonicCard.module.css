@@ -27,7 +27,7 @@
 }
 
 .cardTitle {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1rem;
 }
 
@@ -65,7 +65,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.75rem;
   padding: 0 0.3rem;
 }

@@ -13,7 +13,7 @@
   gap: 0.4rem;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-pill);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.85rem;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
@@ -26,7 +26,7 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.3rem;
 }
 
@@ -58,7 +58,7 @@
 
 .statValue {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -75,7 +75,7 @@
 
 .sectionTitle {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.8rem;
 }
 
@@ -102,7 +102,7 @@
 
 .table th {
   background: var(--color-surface-alt);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -116,7 +116,7 @@
 .badge {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.15rem 0.6rem;
   border-radius: var(--radius-pill);
 }
@@ -134,7 +134,7 @@
 .statusBadge {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
 }
@@ -156,7 +156,7 @@
 
 .typeBadge {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   background: var(--color-surface-alt);
   border-radius: var(--radius-pill);
@@ -173,7 +173,7 @@
 
 .filterButton {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
   border: none;
@@ -190,7 +190,7 @@
 
 .filterButtonActive {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
   box-shadow: var(--shadow-sm);
 }
 

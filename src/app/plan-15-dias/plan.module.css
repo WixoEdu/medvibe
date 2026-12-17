@@ -15,13 +15,13 @@
 
 .eyebrow {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
 }
 
 .title {
   font-size: 1.7rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtitle {
@@ -44,7 +44,7 @@
   gap: 0.4rem;
   padding: 0.7rem 1.15rem;
   border-radius: var(--radius-pill);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.86rem;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
@@ -58,7 +58,7 @@
 
 .actionButtonPrimary {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 .actionButtonPrimary:hover {
@@ -122,8 +122,8 @@
 
 .dayNumber {
   font-size: 0.78rem;
-  font-weight: 800;
-  color: white;
+  font-weight: 600;
+  color: var(--color-on-primary);
   background: var(--color-primary);
   padding: 0.15rem 0.55rem;
   border-radius: var(--radius-pill);
@@ -131,7 +131,7 @@
 
 .dayTitle {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   flex: 1;
   min-width: 200px;
 }
@@ -146,7 +146,7 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   cursor: pointer;
 }
@@ -160,7 +160,7 @@
 
 .subtopicTag {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   background: var(--color-surface-alt);
   border-radius: var(--radius-pill);
@@ -175,7 +175,7 @@
 
 .blockLabel {
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.4rem;
 }
 
