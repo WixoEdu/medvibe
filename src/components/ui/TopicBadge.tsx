@@ -1,5 +1,6 @@
 import type { Topic } from "@/types/content";
 import styles from "./TopicBadge.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function TopicBadge({ topic }: { topic: Topic }) {
   return (
@@ -7,7 +8,7 @@ export default function TopicBadge({ topic }: { topic: Topic }) {
       className={styles.badge}
       style={{ background: `${topic.color}1a`, color: topic.color }}
     >
-      <span aria-hidden="true">{topic.icon}</span>
+      <span aria-hidden="true"><Glyph e={topic.icon} /></span>
       {topic.shortName}
     </span>
   );

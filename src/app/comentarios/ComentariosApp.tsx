@@ -4,12 +4,13 @@ import { useState } from "react";
 import { useFeedback, type FeedbackType, type FeedbackStatus } from "@/lib/feedback/useFeedback";
 import { useAuth } from "@/contexts/AuthContext";
 import styles from "./comentarios.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const TYPE_OPTIONS: { value: FeedbackType; label: string }[] = [
-  { value: "comentario", label: "💬 Comentario general (cómo me fue, qué aprendí)" },
-  { value: "reporte_error_contenido", label: "📚 Reportar un error en el contenido" },
-  { value: "reporte_error_app", label: "🐞 Reportar un error/bug de la app" },
-  { value: "sugerencia_contenido", label: "💡 Sugerir contenido o un tema que falta" },
+  { value: "comentario", label: "Comentario general (cómo me fue, qué aprendí)" },
+  { value: "reporte_error_contenido", label: "Reportar un error en el contenido" },
+  { value: "reporte_error_app", label: "Reportar un error/bug de la app" },
+  { value: "sugerencia_contenido", label: "Sugerir contenido o un tema que falta" },
 ];
 
 const STATUS_LABELS: Record<FeedbackStatus, string> = {
@@ -52,13 +53,13 @@ export default function ComentariosApp() {
   return (
     <div>
       <section className={styles.hero}>
-        <h1 className={styles.title}>💬 Comentarios y reportes</h1>
+        <h1 className={styles.title}><Glyph e="💬" /> Comentarios y reportes</h1>
         <p className={styles.subtitle}>
           Cuéntanos cómo te fue estudiando con MedVibe, reporta un error de contenido o de la app, o sugiere
           un tema que sientas que falta. Lo revisamos directamente para mejorar la app.
         </p>
         <p className={styles.privacyNote}>
-          🔒 Tu comentario queda asociado a tu cuenta (para poder darte seguimiento), pero solo tú y el
+          <Glyph e="🔒" /> Tu comentario queda asociado a tu cuenta (para poder darte seguimiento), pero solo tú y el
           equipo de MedVibe pueden verlo — nunca se muestra a otros usuarios.
         </p>
       </section>

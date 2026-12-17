@@ -6,6 +6,7 @@ import TableCard from "@/components/TableCard/TableCard";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./tema.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function TemaApp({ slug }: { slug: string }) {
   return <ContentGate>{(content) => <TemaInner slug={slug} content={content} />}</ContentGate>;
@@ -39,7 +40,7 @@ function TemaInner({ slug, content }: { slug: string; content: ContentBundle }) 
         </Link>
         <div className={styles.heroHead}>
           <span className={styles.icon} aria-hidden="true">
-            {topic.icon}
+            <Glyph e={topic.icon} />
           </span>
           <h1 className={styles.title}>{topic.name}</h1>
         </div>
@@ -58,23 +59,23 @@ function TemaInner({ slug, content }: { slug: string; content: ContentBundle }) 
         )}
         <div className={styles.actionsRow}>
           <Link href={`/quiz?tema=${topic.id}`} className={`${styles.actionButton} ${styles.actionButtonPrimary}`}>
-            📝 Practicar quiz ({questionCount})
+            <Glyph e="📝" /> Practicar quiz ({questionCount})
           </Link>
           <Link href={`/flashcards?tema=${topic.id}`} className={styles.actionButton}>
-            🃏 Flashcards ({flashcardCount})
+            <Glyph e="🃏" /> Flashcards ({flashcardCount})
           </Link>
           <Link href={`/nemotecnias?tema=${topic.id}`} className={styles.actionButton}>
-            🧠 Nemotecnias
+            <Glyph e="🧠" /> Nemotecnias
           </Link>
           <Link href={`/tablas?tema=${topic.id}`} className={styles.actionButton}>
-            📊 Tablas
+            <Glyph e="📊" /> Tablas
           </Link>
         </div>
       </section>
 
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>🧠 Nemotecnias de {topic.shortName}</h2>
+          <h2 className={styles.sectionTitle}><Glyph e="🧠" /> Nemotecnias de {topic.shortName}</h2>
         </div>
         {mnemonics.length > 0 ? (
           <div className={styles.grid}>
@@ -89,7 +90,7 @@ function TemaInner({ slug, content }: { slug: string; content: ContentBundle }) 
 
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>📊 Tablas de {topic.shortName}</h2>
+          <h2 className={styles.sectionTitle}><Glyph e="📊" /> Tablas de {topic.shortName}</h2>
         </div>
         {tables.length > 0 ? (
           <div className={styles.grid}>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { translateAuthError } from "@/lib/supabase/errors";
 import styles from "../auth.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function RecuperarContrasenaPage() {
   const [email, setEmail] = useState("");
@@ -33,7 +34,7 @@ export default function RecuperarContrasenaPage() {
       <>
         <header className={styles.header}>
           <span className={styles.icon} aria-hidden="true">
-            📬
+            <Glyph e="📬" />
           </span>
           <h1 className={styles.title}>Revisa tu correo</h1>
         </header>
@@ -54,7 +55,7 @@ export default function RecuperarContrasenaPage() {
     <>
       <header className={styles.header}>
         <span className={styles.icon} aria-hidden="true">
-          🔑
+          <Glyph e="🔑" />
         </span>
         <h1 className={styles.title}>Recuperar contraseña</h1>
         <p className={styles.subtitle}>Te enviaremos un enlace a tu correo para crear una nueva contraseña.</p>
@@ -62,7 +63,7 @@ export default function RecuperarContrasenaPage() {
 
       {!isSupabaseConfigured && (
         <p className={styles.warnBox}>
-          ⚠️ Esta instancia de MedVibe todavía no tiene Supabase configurado, así que este formulario no
+          <Glyph e="⚠" /> Esta instancia de MedVibe todavía no tiene Supabase configurado, así que este formulario no
           funcionará hasta que se agreguen las variables de entorno (ver SUPABASE_SETUP.md).
         </p>
       )}

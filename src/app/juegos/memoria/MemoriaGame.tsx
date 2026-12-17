@@ -8,6 +8,7 @@ import { useGameScores } from "@/lib/progress/useGameScores";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./memoria.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const PAIR_COUNT = 6;
 
@@ -97,7 +98,7 @@ function MemoriaInner({ content }: { content: ContentBundle }) {
           <Link href="/juegos" style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
             ← Volver a juegos
           </Link>
-          <h1 className={styles.title}>🧩 Memoria</h1>
+          <h1 className={styles.title}><Glyph e="🧩" /> Memoria</h1>
           <p className={styles.subtitle}>
             Encuentra las {PAIR_COUNT} parejas de concepto-definición con el menor número de movimientos
             posible.
@@ -119,14 +120,14 @@ function MemoriaInner({ content }: { content: ContentBundle }) {
                 className={`${styles.pillButton} ${topic === t.id ? styles.pillButtonActive : ""}`}
                 onClick={() => setTopic(t.id)}
               >
-                {t.icon} {t.shortName}
+                <Glyph e={t.icon} /> {t.shortName}
               </button>
             ))}
           </div>
         </div>
         {bestScore !== undefined && (
           <p style={{ fontSize: "0.82rem", color: "var(--color-text-muted)", marginBottom: "1rem" }}>
-            🏆 Tu mejor puntaje: {bestScore} movimientos
+            <Glyph e="🏆" /> Tu mejor puntaje: {bestScore} movimientos
           </p>
         )}
         <button type="button" className={styles.startButton} onClick={startGame}>
@@ -159,7 +160,7 @@ function MemoriaInner({ content }: { content: ContentBundle }) {
                   }`}
                   onClick={() => flipTile(tile)}
                 >
-                  <div className={`${styles.tileFace} ${styles.tileFaceDown}`}>❓</div>
+                  <div className={`${styles.tileFace} ${styles.tileFaceDown}`}><Glyph e="❓" /></div>
                   <div className={`${styles.tileFace} ${styles.tileFaceUp}`}>{tile.text}</div>
                 </div>
               </div>
@@ -175,10 +176,10 @@ function MemoriaInner({ content }: { content: ContentBundle }) {
       <div className={styles.summaryValue}>{moves}</div>
       <p className={styles.summaryLabel}>movimientos para completar el tablero</p>
       {bestScore !== undefined && (
-        <p className={styles.summaryLabel}>🏆 Mejor puntaje guardado: {bestScore}</p>
+        <p className={styles.summaryLabel}><Glyph e="🏆" /> Mejor puntaje guardado: {bestScore}</p>
       )}
       <button type="button" className={styles.startButton} style={{ marginTop: "1.2rem" }} onClick={() => setStage("config")}>
-        🔁 Jugar otra vez
+        <Glyph e="🔁" /> Jugar otra vez
       </button>
     </div>
   );

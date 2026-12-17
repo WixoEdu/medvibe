@@ -7,6 +7,7 @@ import TableCard from "@/components/TableCard/TableCard";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./tablas.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function TablasApp() {
   return <ContentGate>{(content) => <TablasInner content={content} />}</ContentGate>;
@@ -50,7 +51,7 @@ function TablasInner({ content }: { content: ContentBundle }) {
             className={`${styles.pillButton} ${filter === t.id ? styles.pillButtonActive : ""}`}
             onClick={() => setFilter(t.id)}
           >
-            {t.icon} {t.shortName}
+            <Glyph e={t.icon} /> {t.shortName}
           </button>
         ))}
       </div>

@@ -7,6 +7,7 @@ import SourceTag from "@/components/ui/SourceTag";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./ahorcado.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const MAX_WRONG = 6;
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -63,7 +64,7 @@ function AhorcadoInner({ content }: { content: ContentBundle }) {
           <Link href="/juegos" style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
             ← Volver a juegos
           </Link>
-          <h1 className={styles.title}>🔤 Ahorcado médico</h1>
+          <h1 className={styles.title}><Glyph e="🔤" /> Ahorcado médico</h1>
           <p className={styles.subtitle}>
             Adivina el término médico a partir de una pista clínica. Tienes {MAX_WRONG} intentos fallidos
             antes de perder.
@@ -84,18 +85,20 @@ function AhorcadoInner({ content }: { content: ContentBundle }) {
         <Link href="/juegos" style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
           ← Volver a juegos
         </Link>
-        <h1 className={styles.title}>🔤 Ahorcado médico</h1>
+        <h1 className={styles.title}><Glyph e="🔤" /> Ahorcado médico</h1>
       </header>
 
       <div className={styles.gameCard}>
         <div className={styles.hud}>
-          <span>{"❤️".repeat(Math.max(livesLeft, 0))}{"🖤".repeat(MAX_WRONG - Math.max(livesLeft, 0))}</span>
+          <span>{Array.from({ length: MAX_WRONG }, (_, i) => (
+            <Glyph key={i} e={i < livesLeft ? "❤️" : "🖤"} size={18} />
+          ))}</span>
           <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-text-muted)" }}>
             Intentos fallidos: {wrongCount}/{MAX_WRONG}
           </span>
         </div>
 
-        <p className={styles.hint}>💡 {current.hint}</p>
+        <p className={styles.hint}><Glyph e="💡" /> {current.hint}</p>
 
         <div className={styles.wordRow}>
           {current.word.split("").map((ch, i) => (
@@ -131,12 +134,12 @@ function AhorcadoInner({ content }: { content: ContentBundle }) {
 
         {stage === "won" && (
           <div className={`${styles.resultBanner} ${styles.resultWin}`}>
-            🎉 ¡Correcto! La palabra era {current.word}.
+            <Glyph e="🎉" /> ¡Correcto! La palabra era {current.word}.
           </div>
         )}
         {stage === "lost" && (
           <div className={`${styles.resultBanner} ${styles.resultLose}`}>
-            😔 Se acabaron los intentos. La palabra era {current.word}.
+            <Glyph e="😔" /> Se acabaron los intentos. La palabra era {current.word}.
           </div>
         )}
 
@@ -146,7 +149,7 @@ function AhorcadoInner({ content }: { content: ContentBundle }) {
               <SourceTag source={current.source} />
             </div>
             <button type="button" className={styles.startButton} onClick={startGame}>
-              🔁 Jugar otra vez
+              <Glyph e="🔁" /> Jugar otra vez
             </button>
           </>
         )}

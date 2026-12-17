@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { translateAuthError } from "@/lib/supabase/errors";
 import styles from "../auth.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 type LinkStatus = "checking" | "valid" | "invalid";
 
@@ -75,7 +76,7 @@ export default function ActualizarContrasenaPage() {
       <>
         <header className={styles.header}>
           <span className={styles.icon} aria-hidden="true">
-            ✅
+            <Glyph e="✅" />
           </span>
           <h1 className={styles.title}>Contraseña actualizada</h1>
         </header>
@@ -89,7 +90,7 @@ export default function ActualizarContrasenaPage() {
       <>
         <header className={styles.header}>
           <span className={styles.icon} aria-hidden="true">
-            🔑
+            <Glyph e="🔑" />
           </span>
           <h1 className={styles.title}>Verificando enlace…</h1>
         </header>
@@ -102,7 +103,7 @@ export default function ActualizarContrasenaPage() {
       <>
         <header className={styles.header}>
           <span className={styles.icon} aria-hidden="true">
-            ⚠️
+            <Glyph e="⚠" />
           </span>
           <h1 className={styles.title}>Enlace inválido o expirado</h1>
         </header>
@@ -123,7 +124,7 @@ export default function ActualizarContrasenaPage() {
     <>
       <header className={styles.header}>
         <span className={styles.icon} aria-hidden="true">
-          🔑
+          <Glyph e="🔑" />
         </span>
         <h1 className={styles.title}>Crea una nueva contraseña</h1>
       </header>

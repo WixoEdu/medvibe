@@ -12,6 +12,7 @@ import { computeAchievements, dayStreak, HTA_LEVEL_COUNT } from "@/lib/achieveme
 import LineChart from "@/components/ui/LineChart";
 import Achievements from "./Achievements";
 import styles from "./ProgressSummary.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function ProgressSummary() {
   const { user, authAvailable } = useAuth();
@@ -46,14 +47,14 @@ export default function ProgressSummary() {
     <div>
       {authAvailable && !user && (
         <p className={styles.syncNote}>
-          💾 Tu progreso se guarda solo en este navegador.{" "}
+          <Glyph e="💾" /> Tu progreso se guarda solo en este navegador.{" "}
           <Link href="/registro" className={styles.syncLink}>
             Crea una cuenta
           </Link>{" "}
           para sincronizarlo entre dispositivos.
         </p>
       )}
-      {user && <p className={styles.syncNote}>☁️ Progreso sincronizado en la nube con tu cuenta.</p>}
+      {user && <p className={styles.syncNote}><Glyph e="☁" /> Progreso sincronizado en la nube con tu cuenta.</p>}
 
       {history.length === 0 ? (
         <p className={styles.empty}>Todavía no tienes intentos de quiz guardados. Resuelve tu primer quiz para ver tu progreso aquí.</p>

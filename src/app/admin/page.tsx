@@ -5,6 +5,7 @@ import { useAdminFeedback } from "@/lib/admin/useAdminFeedback";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./admin.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -42,7 +43,7 @@ function DashboardInner({ content }: { content: ContentBundle }) {
       <h1 className={styles.title}>Panel de administrador</h1>
       <p className={styles.subtitle}>Vista general de usuarios, progreso y comentarios de MedVibe.</p>
 
-      {error && <p className={styles.emptyNote}>⚠️ {error}</p>}
+      {error && <p className={styles.emptyNote}><Glyph e="⚠" /> {error}</p>}
 
       <div className={styles.statGrid}>
         <div className={styles.statCard}>

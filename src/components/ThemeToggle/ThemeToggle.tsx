@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "@/components/ui/Icon";
 import styles from "./ThemeToggle.module.css";
 
 type Mode = "auto" | "light" | "dark";
 const NEXT: Record<Mode, Mode> = { auto: "light", light: "dark", dark: "auto" };
 const LABEL: Record<Mode, string> = { auto: "Tema: automático", light: "Tema: claro", dark: "Tema: oscuro" };
-const ICON: Record<Mode, string> = { auto: "🌗", light: "☀️", dark: "🌙" };
+const ICON: Record<Mode, string> = { auto: "half", light: "sun", dark: "moon" };
 
 function applyTheme(mode: Mode) {
   const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -35,7 +36,7 @@ export default function ThemeToggle() {
         applyTheme(n);
       }}
     >
-      <span aria-hidden="true">{ICON[mode]}</span>
+      <Icon name={ICON[mode]} size={18} />
     </button>
   );
 }

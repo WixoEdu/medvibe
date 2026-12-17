@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import { translateAuthError } from "@/lib/supabase/errors";
 import styles from "../auth.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function RegistroPage() {
   const [fullName, setFullName] = useState("");
@@ -51,7 +52,7 @@ export default function RegistroPage() {
       <>
         <header className={styles.header}>
           <span className={styles.icon} aria-hidden="true">
-            📬
+            <Glyph e="📬" />
           </span>
           <h1 className={styles.title}>Revisa tu correo</h1>
         </header>
@@ -72,7 +73,7 @@ export default function RegistroPage() {
     <>
       <header className={styles.header}>
         <span className={styles.icon} aria-hidden="true">
-          📝
+          <Glyph e="📝" />
         </span>
         <h1 className={styles.title}>Crea tu cuenta</h1>
         <p className={styles.subtitle}>
@@ -82,7 +83,7 @@ export default function RegistroPage() {
 
       {!isSupabaseConfigured && (
         <p className={styles.warnBox}>
-          ⚠️ Esta instancia de MedVibe todavía no tiene Supabase configurado, así que el registro no
+          <Glyph e="⚠" /> Esta instancia de MedVibe todavía no tiene Supabase configurado, así que el registro no
           funcionará hasta que se agreguen las variables de entorno (ver SUPABASE_SETUP.md).
         </p>
       )}

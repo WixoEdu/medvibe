@@ -12,6 +12,7 @@ import Icon from "@/components/ui/Icon";
 import SourceTag from "@/components/ui/SourceTag";
 import TopicBadge from "@/components/ui/TopicBadge";
 import styles from "./quiz.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const COUNT_OPTIONS = [10, 20, 30];
@@ -154,7 +155,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
                       onChange={() => toggleTopic(topic.id)}
                       style={{ accentColor: topic.color }}
                     />
-                    {topic.icon} {topic.shortName}
+                    <Glyph e={topic.icon} /> {topic.shortName}
                   </label>
                 );
               })}
@@ -195,14 +196,14 @@ function QuizInner({ content }: { content: ContentBundle }) {
                 className={`${styles.pillButton} ${mode === "practica" ? styles.pillButtonActive : ""}`}
                 onClick={() => setMode("practica")}
               >
-                📖 Práctica (feedback inmediato)
+                <Glyph e="📖" /> Práctica (feedback inmediato)
               </button>
               <button
                 type="button"
                 className={`${styles.pillButton} ${mode === "examen" ? styles.pillButtonActive : ""}`}
                 onClick={() => setMode("examen")}
               >
-                ⏱️ Examen (contrarreloj, feedback al final)
+                <Glyph e="⏱" /> Examen (contrarreloj, feedback al final)
               </button>
             </div>
           </div>
@@ -235,7 +236,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
           </button>
           {mode === "examen" && (
             <span className={`${styles.timer} ${secondsLeft < 60 ? styles.timerLow : ""}`}>
-              ⏱ {minutes}:{seconds.toString().padStart(2, "0")}
+              <Glyph e="⏱" /> {minutes}:{seconds.toString().padStart(2, "0")}
             </span>
           )}
         </div>
@@ -283,7 +284,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
                   selected === currentQuestion.correctIndex ? styles.correctHeading : styles.incorrectHeading
                 }`}
               >
-                {selected === currentQuestion.correctIndex ? "✅ ¡Correcto!" : "❌ Incorrecto"}
+                {selected === currentQuestion.correctIndex ? <><Glyph e="✅" /> ¡Correcto!</> : <><Glyph e="❌" /> Incorrecto</>}
               </p>
               <p style={{ marginBottom: "0.6rem" }}>{currentQuestion.explanation}</p>
               <SourceTag source={currentQuestion.source} />
@@ -321,7 +322,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
         </p>
         <div className={styles.resultsActions}>
           <button type="button" className={styles.nextButton} onClick={restart}>
-            🔁 Nuevo quiz
+            <Glyph e="🔁" /> Nuevo quiz
           </button>
         </div>
 
@@ -331,7 +332,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
             return (
               <div key={a.question.id} className={styles.reviewItem}>
                 <div className={`${styles.reviewItemHead} ${ok ? styles.reviewOk : styles.reviewBad}`}>
-                  {ok ? "✅" : "❌"} Pregunta {i + 1}
+                  <Glyph e={ok ? "✅" : "❌"} /> Pregunta {i + 1}
                 </div>
                 <p className={styles.reviewStem}>{a.question.stem}</p>
                 <p className={styles.reviewAnswer}>

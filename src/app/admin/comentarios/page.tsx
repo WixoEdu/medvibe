@@ -5,12 +5,13 @@ import { useAdminOverview } from "@/lib/admin/useAdminOverview";
 import { useAdminFeedback } from "@/lib/admin/useAdminFeedback";
 import type { FeedbackStatus, FeedbackType } from "@/lib/feedback/useFeedback";
 import styles from "../admin.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const TYPE_LABELS: Record<FeedbackType, string> = {
-  comentario: "💬 Comentario general",
-  reporte_error_contenido: "📚 Error de contenido",
-  reporte_error_app: "🐞 Error de la app",
-  sugerencia_contenido: "💡 Sugerencia de contenido",
+  comentario: "Comentario general",
+  reporte_error_contenido: "Error de contenido",
+  reporte_error_app: "Error de la app",
+  sugerencia_contenido: "Sugerencia de contenido",
 };
 
 const STATUS_LABELS: Record<FeedbackStatus, string> = {
@@ -43,7 +44,7 @@ export default function AdminComentariosPage() {
       <h1 className={styles.title}>Comentarios y reportes</h1>
       <p className={styles.subtitle}>Lo que los usuarios reportan sobre la app y el contenido.</p>
 
-      {error && <p className={styles.emptyNote}>⚠️ {error}</p>}
+      {error && <p className={styles.emptyNote}><Glyph e="⚠" /> {error}</p>}
 
       <div className={styles.filterRow}>
         {(["abierto", "revisado", "resuelto", "todos"] as const).map((s) => (

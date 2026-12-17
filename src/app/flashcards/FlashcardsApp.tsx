@@ -9,6 +9,7 @@ import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import SourceTag from "@/components/ui/SourceTag";
 import styles from "./flashcards.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 type Stage = "config" | "session" | "summary";
 
@@ -91,7 +92,7 @@ function FlashcardsInner({ content }: { content: ContentBundle }) {
                       onChange={() => toggleTopic(topic.id)}
                       style={{ accentColor: topic.color }}
                     />
-                    {topic.icon} {topic.shortName}
+                    <Glyph e={topic.icon} /> {topic.shortName}
                   </label>
                 );
               })}
@@ -154,7 +155,7 @@ function FlashcardsInner({ content }: { content: ContentBundle }) {
             <div className={styles.cardFace}>
               <span className={styles.cardEyebrow}>{topic?.name} · {current.subtopic}</span>
               <p className={styles.cardContent}>{current.front}</p>
-              <span className={styles.cardHint}>👆 Toca la tarjeta para ver la respuesta</span>
+              <span className={styles.cardHint}><Glyph e="👆" /> Toca la tarjeta para ver la respuesta</span>
             </div>
             <div className={`${styles.cardFace} ${styles.cardFaceBack}`}>
               <span className={styles.cardEyebrow}>Respuesta</span>
@@ -167,10 +168,10 @@ function FlashcardsInner({ content }: { content: ContentBundle }) {
         {flipped ? (
           <div className={styles.answerRow}>
             <button type="button" className={styles.dontKnowButton} onClick={() => answer(false)}>
-              😕 No lo sabía
+              <Glyph e="😕" /> No lo sabía
             </button>
             <button type="button" className={styles.knowButton} onClick={() => answer(true)}>
-              ✅ Lo sabía
+              <Glyph e="✅" /> Lo sabía
             </button>
           </div>
         ) : (
@@ -188,7 +189,7 @@ function FlashcardsInner({ content }: { content: ContentBundle }) {
       <p className={styles.summaryLabel}>tarjetas que ya dominabas en esta sesión</p>
       <div className={styles.resultsActions}>
         <button type="button" className={styles.startButton} onClick={() => setStage("config")}>
-          🔁 Repasar otra vez
+          <Glyph e="🔁" /> Repasar otra vez
         </button>
       </div>
     </div>

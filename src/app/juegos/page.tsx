@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./juegos.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   title: "Juegos de estudio | MedVibe",
@@ -42,7 +43,7 @@ export default function JuegosPage() {
         {GAMES.map((g) => (
           <Link key={g.href} href={g.href} className={styles.card}>
             <span className={styles.icon} aria-hidden="true">
-              {g.icon}
+              <Glyph e={g.icon} />
             </span>
             <span className={styles.name}>{g.name}</span>
             <span className={styles.desc}>{g.desc}</span>

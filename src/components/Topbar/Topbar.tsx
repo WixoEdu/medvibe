@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import styles from "./Topbar.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const router = useRouter();
@@ -19,11 +20,11 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   return (
     <header className={styles.header}>
       <button type="button" className={styles.menuButton} onClick={onMenuClick} aria-label="Abrir menú">
-        <span aria-hidden="true">☰</span>
+        <span aria-hidden="true"><Glyph e="☰" /></span>
       </button>
       <Link href="/" className={styles.brandMobile}>
         <span className={styles.brandMark} aria-hidden="true">
-          ⚕️
+          <Glyph e="⚕" />
         </span>
         MedVibe
       </Link>
@@ -35,7 +36,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
             <>
               <span className={styles.userChip} title={user.email}>
                 <span className={styles.userAvatar} aria-hidden="true">
-                  👤
+                  <Glyph e="👤" />
                 </span>
                 <span className={styles.userEmailText}>{user.email}</span>
               </span>

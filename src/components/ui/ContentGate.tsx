@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useContent } from "@/contexts/ContentContext";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./ContentGate.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 /**
  * Muestra `children(content)` una vez que el contenido llegó de /api/content;
@@ -25,7 +26,7 @@ export default function ContentGate({ children }: { children: (content: ContentB
   if (error) {
     return (
       <div className={styles.state}>
-        <p className={styles.error}>⚠️ {error}</p>
+        <p className={styles.error}><Glyph e="⚠" /> {error}</p>
       </div>
     );
   }
