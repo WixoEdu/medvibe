@@ -257,17 +257,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.quizBadge {
-  padding: 0.25rem 0.7rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .quizIcon {
   display: inline-flex;
   align-items: center;

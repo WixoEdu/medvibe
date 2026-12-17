@@ -59,7 +59,6 @@ export default function HomeApp() {
 
         <div className={styles.studyGrid}>
           <article className={styles.quizCard}>
-            <span className={styles.quizBadge}>Tu práctica principal</span>
             <span className={styles.quizIcon} aria-hidden="true">
               <Icon name="quiz" size={26} />
             </span>
