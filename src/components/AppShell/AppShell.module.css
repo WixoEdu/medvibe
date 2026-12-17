@@ -38,3 +38,15 @@
   line-height: 1.5;
   color: var(--color-text-muted);
 }
+
+:global(:root[data-focus="true"]) .content {
+  margin-left: 0;
+}
+
+:global(:root[data-focus="true"]) .main {
+  max-width: 760px;
+}
+
+:global(:root[data-focus="true"]) .footer {
+  display: none;
+}

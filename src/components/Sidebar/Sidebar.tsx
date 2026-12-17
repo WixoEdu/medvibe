@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import Icon from "@/components/ui/Icon";
 import styles from "./Sidebar.module.css";
 
 const LINKS = [
-  { href: "/", label: "Inicio", icon: "🏠" },
-  { href: "/quiz", label: "Quiz", icon: "📝" },
-  { href: "/flashcards", label: "Flashcards", icon: "🃏" },
-  { href: "/juegos", label: "Juegos", icon: "🎮" },
-  { href: "/nemotecnias", label: "Nemotecnias", icon: "🧠" },
-  { href: "/tablas", label: "Tablas", icon: "📊" },
-  { href: "/guia-hta", label: "Guía HTA 2025", icon: "🫀" },
-  { href: "/plan-15-dias", label: "Plan 15 días", icon: "🗓️" },
+  { href: "/", label: "Inicio", icon: "home" },
+  { href: "/quiz", label: "Quiz", icon: "quiz" },
+  { href: "/flashcards", label: "Flashcards", icon: "cards" },
+  { href: "/juegos", label: "Juegos", icon: "gamepad" },
+  { href: "/nemotecnias", label: "Nemotecnias", icon: "brain" },
+  { href: "/tablas", label: "Tablas", icon: "table" },
+  { href: "/guia-hta", label: "Guía HTA 2025", icon: "pulse" },
+  { href: "/plan-15-dias", label: "Plan 15 días", icon: "calendar" },
 ];
 
 export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -23,8 +24,8 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
   const links = user
     ? [
         ...LINKS,
-        { href: "/comentarios", label: "Comentarios", icon: "💬" },
-        ...(isAdmin ? [{ href: "/admin", label: "Admin", icon: "🛠️" }] : []),
+        { href: "/comentarios", label: "Comentarios", icon: "message" },
+        ...(isAdmin ? [{ href: "/admin", label: "Admin", icon: "tools" }] : []),
       ]
     : LINKS;
 
@@ -34,7 +35,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
       <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}>
         <Link href="/" className={styles.brand} onClick={onClose}>
           <span className={styles.brandMark} aria-hidden="true">
-            ⚕️
+            <Icon name="heart" size={20} fill />
           </span>
           <span className={styles.brandText}>
             MedVibe
@@ -52,7 +53,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
                 onClick={onClose}
               >
                 <span className={styles.linkIcon} aria-hidden="true">
-                  {link.icon}
+                  <Icon name={link.icon} size={17} />
                 </span>
                 {link.label}
               </Link>
