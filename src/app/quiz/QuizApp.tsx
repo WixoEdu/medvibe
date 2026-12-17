@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { QuizQuestion, TopicId } from "@/types/content";
 import { useFocusMode } from "@/lib/useFocusMode";
@@ -365,6 +366,15 @@ function QuizInner({ content }: { content: ContentBundle }) {
   ).length;
   const pct = answers.length > 0 ? Math.round((correctCount / answers.length) * 100) : 0;
 
+  // Áreas donde se falló, para sugerir refuerzo (flashcards, nemotecnias, tablas).
+  const missedByTopic = new Map<TopicId, number>();
+  for (const a of answers) {
+    if (a.selectedIndex !== a.question.correctIndex) {
+      missedByTopic.set(a.question.topicId, (missedByTopic.get(a.question.topicId) ?? 0) + 1);
+    }
+  }
+  const weakTopics = [...missedByTopic.entries()].sort((a, b) => b[1] - a[1]);
+
   return (
     <div>
       <div className={styles.resultsCard}>
@@ -377,6 +387,42 @@ function QuizInner({ content }: { content: ContentBundle }) {
             <Glyph e="🔁" /> Nuevo quiz
           </button>
         </div>
+
+        {weakTopics.length > 0 && (
+          <section className={styles.reinforce} aria-label="Refuerza lo que fallaste">
+            <h3 className={styles.reinforceTitle}>Refuerza lo que fallaste</h3>
+            <p className={styles.reinforceLead}>
+              Estos complementos te ayudan a fijar las áreas donde más fallaste. Después, vuelve al quiz.
+            </p>
+            <div className={styles.reinforceList}>
+              {weakTopics.map(([topicId, missed]) => {
+                const topic = getTopic(topicId);
+                if (!topic) return null;
+                return (
+                  <div key={topicId} className={styles.reinforceRow}>
+                    <div className={styles.reinforceTopic}>
+                      <TopicBadge topic={topic} />
+                      <span className={styles.reinforceCount}>
+                        {missed} {missed === 1 ? "fallada" : "falladas"}
+                      </span>
+                    </div>
+                    <div className={styles.reinforceLinks}>
+                      <Link href={`/flashcards?tema=${topicId}`} className={styles.reinforceLink}>
+                        <Icon name="cards" size={15} /> Flashcards
+                      </Link>
+                      <Link href={`/nemotecnias?tema=${topicId}`} className={styles.reinforceLink}>
+                        <Icon name="brain" size={15} /> Nemotecnias
+                      </Link>
+                      <Link href={`/tablas?tema=${topicId}`} className={styles.reinforceLink}>
+                        <Icon name="table" size={15} /> Tablas
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <div className={styles.reviewList}>
           {answers.map((a, i) => {
