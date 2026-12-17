@@ -6,14 +6,26 @@ import { useAuth } from "@/contexts/AuthContext";
 import Icon from "@/components/ui/Icon";
 import styles from "./Sidebar.module.css";
 
-const LINKS = [
-  { href: "/", label: "Inicio", icon: "home" },
+interface NavLink {
+  href: string;
+  label: string;
+  icon: string;
+}
+
+const HOME: NavLink = { href: "/", label: "Inicio", icon: "home" };
+
+/** Lo principal: donde el usuario estudia de verdad. */
+const STUDY: NavLink[] = [
   { href: "/quiz", label: "Quiz", icon: "quiz" },
+  { href: "/guia-hta", label: "Guía HTA 2025", icon: "pulse" },
+];
+
+/** Complementos que apoyan al quiz. */
+const REINFORCE: NavLink[] = [
   { href: "/flashcards", label: "Flashcards", icon: "cards" },
   { href: "/juegos", label: "Juegos", icon: "gamepad" },
   { href: "/nemotecnias", label: "Nemotecnias", icon: "brain" },
   { href: "/tablas", label: "Tablas", icon: "table" },
-  { href: "/guia-hta", label: "Guía HTA 2025", icon: "pulse" },
   { href: "/plan-15-dias", label: "Plan 15 días", icon: "calendar" },
 ];
 
@@ -32,13 +44,34 @@ export default function Sidebar({
   const displayName = user?.email ? user.email.split("@")[0] : "Invitado";
   const initial = displayName.charAt(0).toUpperCase();
 
-  const links = user
+  const account: NavLink[] = user
     ? [
-        ...LINKS,
         { href: "/comentarios", label: "Comentarios", icon: "message" },
         ...(isAdmin ? [{ href: "/admin", label: "Admin", icon: "tools" }] : []),
       ]
-    : LINKS;
+    : [];
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  function renderLink(link: NavLink, variant: "primary" | "secondary" | "plain" = "plain") {
+    const active = isActive(link.href);
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        title={link.label}
+        className={`${styles.link} ${variant === "primary" ? styles.linkPrimary : ""} ${
+          variant === "secondary" ? styles.linkSecondary : ""
+        } ${active ? styles.linkActive : ""}`}
+        onClick={onClose}
+      >
+        <span className={styles.linkIcon} aria-hidden="true">
+          <Icon name={link.icon} size={variant === "primary" ? 18 : 16} />
+        </span>
+        <span className={styles.linkLabel}>{link.label}</span>
+      </Link>
+    );
+  }
 
   return (
     <>
@@ -64,24 +97,26 @@ export default function Sidebar({
             <Icon name="panel" size={20} />
           </button>
         </div>
+        <Link href="/quiz" className={styles.cta} onClick={onClose} title="Empezar a estudiar">
+          <Icon name="bolt" size={18} />
+          <span className={styles.ctaLabel}>Empezar a estudiar</span>
+        </Link>
         <nav className={styles.nav} aria-label="Navegación principal">
-          {links.map((link) => {
-            const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                title={link.label}
-                className={`${styles.link} ${active ? styles.linkActive : ""}`}
-                onClick={onClose}
-              >
-                <span className={styles.linkIcon} aria-hidden="true">
-                  <Icon name={link.icon} size={17} />
-                </span>
-                <span className={styles.linkLabel}>{link.label}</span>
-              </Link>
-            );
-          })}
+          {renderLink(HOME)}
+
+          <span className={styles.groupLabel}>Estudiar</span>
+          {renderLink(STUDY[0], "primary")}
+          {renderLink(STUDY[1])}
+
+          <span className={styles.groupLabel}>Refuerzo</span>
+          {REINFORCE.map((l) => renderLink(l, "secondary"))}
+
+          {account.length > 0 && (
+            <>
+              <span className={styles.groupLabel}>Cuenta</span>
+              {account.map((l) => renderLink(l, "secondary"))}
+            </>
+          )}
         </nav>
         <div className={styles.footer}>
           <div className={styles.utilList}>
