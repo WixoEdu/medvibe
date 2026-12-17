@@ -9,14 +9,16 @@
   --color-border-strong: #dededa;
   --color-text: #1a1a1a;
   --color-text-muted: #8a8a86;
-  /* Acento: azul eléctrico */
-  --color-primary: #2b57ff;
-  --color-primary-hover: #1d43e0;
-  --color-primary-soft: #e8edff;
+  --color-primary: #1a1a1a;
+  --color-primary-hover: #333333;
+  --color-primary-soft: #ecece8;
   --color-on-primary: #ffffff;
+  /* Acento (azul eléctrico): solo botones de acción y notificaciones */
   --color-accent: #2b57ff;
+  --color-accent-hover: #1d43e0;
   --color-accent-ink: #1d43e0;
   --color-accent-soft: #e8edff;
+  --color-on-accent: #ffffff;
   --color-danger: #d4443c;
   --color-danger-soft: #fde8e6;
   --color-success: #2e9a67;
@@ -47,13 +49,15 @@
   --color-border-strong: #3a3a3e;
   --color-text: #f2f2f0;
   --color-text-muted: #8f8f8b;
-  --color-primary: #5b82ff;
-  --color-primary-hover: #7b9bff;
-  --color-primary-soft: #1b2547;
-  --color-on-primary: #0a0f24;
+  --color-primary: #f2f2f0;
+  --color-primary-hover: #ffffff;
+  --color-primary-soft: #2a2a2c;
+  --color-on-primary: #111111;
   --color-accent: #5b82ff;
+  --color-accent-hover: #7b9bff;
   --color-accent-ink: #9db4ff;
   --color-accent-soft: #1b2547;
+  --color-on-accent: #0a0f24;
   --color-danger: #f0776f;
   --color-danger-soft: #3b1d1b;
   --color-success: #4cc38a;
@@ -120,7 +124,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
+  background: var(--color-primary-soft);
 }
 
 [hidden] {

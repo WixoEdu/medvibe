@@ -80,8 +80,8 @@
   align-self: flex-start;
   padding: 0.7rem 1.5rem;
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 600;
   font-size: 0.9rem;
   border: none;
@@ -91,7 +91,7 @@
 }
 
 .submitButton:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  background: var(--color-accent-hover);
   box-shadow: var(--shadow-md);
 }
 

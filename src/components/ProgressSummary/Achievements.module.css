@@ -24,8 +24,8 @@
   font-weight: 600;
 }
 .streakOn {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-ink);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
 }
 .grid {
   display: grid;
@@ -44,7 +44,7 @@
 }
 .unlocked {
   opacity: 1;
-  border-color: var(--color-accent);
+  border-color: var(--color-primary);
 }
 .icon {
   display: grid;
@@ -56,8 +56,8 @@
   background: var(--color-surface-alt);
 }
 .unlocked .icon {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-ink);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 .body {
   display: flex;
