@@ -42,6 +42,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
     presetTopic && getTopic(presetTopic) ? [presetTopic] : content.topics.map((t) => t.id)
   );
   const [step, setStep] = useState(0);
+  const [intro, setIntro] = useState(true);
   const [count, setCount] = useState(10);
   const [mode, setMode] = useState<Mode>("practica");
 
@@ -128,17 +129,50 @@ function QuizInner({ content }: { content: ContentBundle }) {
 
   function restart() {
     setStep(0);
+    setIntro(true);
     setStage("config");
+  }
+
+  if (stage === "config" && intro) {
+    return (
+      <div className={styles.welcome}>
+        <span className={styles.welcomeIcon}>
+          <Icon name="spark" size={26} />
+        </span>
+        <h1 className={styles.welcomeTitle}>Te damos la bienvenida a Medvibe</h1>
+        <p className={styles.welcomeText}>
+          Aquí empieza tu camino hacia la residencia médica. Cada día que practicas te acerca a tu
+          plaza: casos clínicos al estilo del Examen de Oposición Nacional, con retroalimentación
+          inmediata y la fuente de cada respuesta.
+        </p>
+        <p className={styles.welcomeText}>
+          Antes de empezar, arma tu plan de estudio para hoy. Solo te tomará un minuto:
+        </p>
+        <ol className={styles.welcomeSteps}>
+          <li>
+            <span className={styles.stepDot}>1</span> Elige las áreas que quieres incluir
+          </li>
+          <li>
+            <span className={styles.stepDot}>2</span> Define cuántas preguntas vas a resolver
+          </li>
+          <li>
+            <span className={styles.stepDot}>3</span> Escoge la modalidad: práctica o examen
+          </li>
+        </ol>
+        <button type="button" className={styles.startButton} onClick={() => setIntro(false)}>
+          Armar mi plan de estudio →
+        </button>
+      </div>
+    );
   }
 
   if (stage === "config") {
     return (
       <div>
         <header className={styles.pageHeader}>
-          <h1 className={styles.title}>Quiz estilo caso clínico</h1>
+          <h1 className={styles.title}>Arma tu plan de estudio para hoy</h1>
           <p className={styles.subtitle}>
-            Preguntas de opción múltiple con retroalimentación y fuente citada, al estilo de reactivos del
-            Examen de Oposición Nacional. Configura tu quiz en tres pasos.
+            Elige las áreas, la cantidad de preguntas y la modalidad. Después comienzas a estudiar.
           </p>
         </header>
 
@@ -247,7 +281,9 @@ function QuizInner({ content }: { content: ContentBundle }) {
                 ← Atrás
               </button>
             ) : (
-              <span />
+              <button type="button" className={styles.backButton} onClick={() => setIntro(true)}>
+                ← Inicio
+              </button>
             )}
             {step < STEPS.length - 1 ? (
               <button

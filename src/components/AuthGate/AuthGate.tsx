@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import styles from "./AuthGate.module.css";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 
 /** Rutas accesibles sin haber iniciado sesión. */
 const PUBLIC_PATHS = ["/login", "/registro", "/recuperar-contrasena", "/actualizar-contrasena"];
@@ -37,7 +37,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }
 
   if (loading || !user) {
-    return <div className={styles.loading}>Cargando…</div>;
+    return <PageSkeleton />;
   }
 
   return <>{children}</>;

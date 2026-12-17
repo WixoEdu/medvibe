@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useContent } from "@/contexts/ContentContext";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./ContentGate.module.css";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 import { Glyph } from "@/components/ui/Icon";
 
 /**
@@ -16,11 +17,7 @@ export default function ContentGate({ children }: { children: (content: ContentB
   const { content, loading, error } = useContent();
 
   if (loading) {
-    return (
-      <div className={styles.state}>
-        <p className={styles.loading}>Cargando contenido…</p>
-      </div>
-    );
+    return <PageSkeleton />;
   }
 
   if (error) {
