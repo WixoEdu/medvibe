@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MemoriaGame from "./MemoriaGame";
 
 export const metadata: Metadata = {
-  title: "Memoria | MedVibe",
+  title: "Memoria | Medvibe",
 };
 
 export default function MemoriaPage() {

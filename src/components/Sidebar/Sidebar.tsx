@@ -50,7 +50,7 @@ export default function Sidebar({
               <Icon name="heart" size={20} fill />
             </span>
             <span className={styles.brandText}>
-              MedVibe
+              Medvibe
               <span className={styles.brandSub}>Oposición Guatemala</span>
             </span>
           </Link>
@@ -105,7 +105,7 @@ export default function Sidebar({
             </span>
             <span className={styles.profileText}>
               <strong className={styles.profileName}>{displayName}</strong>
-              <span className={styles.profileRole}>{user ? "Estudiante · MedVibe" : "Modo invitado"}</span>
+              <span className={styles.profileRole}>{user ? "Estudiante · Medvibe" : "Modo invitado"}</span>
             </span>
             <button type="button" className={styles.profileMenu} aria-label="Más opciones" title="Próximamente">
               <Icon name="dots" size={18} sw={2.5} />

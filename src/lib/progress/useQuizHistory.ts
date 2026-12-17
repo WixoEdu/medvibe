@@ -53,7 +53,7 @@ export function useQuizHistory() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
-          console.error("[MedVibe] No se pudo cargar el historial de quiz:", error.message);
+          console.error("[Medvibe] No se pudo cargar el historial de quiz:", error.message);
           setRemote([]);
           return;
         }
@@ -79,7 +79,7 @@ export function useQuizHistory() {
           .select("id, topic_id, total, correct, mode, created_at")
           .single();
         if (error) {
-          console.error("[MedVibe] No se pudo guardar el intento de quiz:", error.message);
+          console.error("[Medvibe] No se pudo guardar el intento de quiz:", error.message);
           return;
         }
         setRemote((prev) => [rowToAttempt(data as QuizAttemptRow), ...(prev ?? [])].slice(0, 100));

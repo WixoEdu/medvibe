@@ -1,6 +1,6 @@
-# Guía para actualizar el contenido de MedVibe
+# Guía para actualizar el contenido de Medvibe
 
-MedVibe está diseñado para que puedas **agregar o corregir contenido de estudio
+Medvibe está diseñado para que puedas **agregar o corregir contenido de estudio
 sin tocar la lógica de la aplicación** y sin riesgo de que el contenido se
 salga del temario del Examen de Oposición Nacional de Primera Especialidad
 de Medicina (Guatemala).

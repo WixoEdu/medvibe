@@ -4,7 +4,7 @@ import styles from "./juegos.module.css";
 import { Glyph } from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
-  title: "Juegos de estudio | MedVibe",
+  title: "Juegos de estudio | Medvibe",
 };
 
 const GAMES = [

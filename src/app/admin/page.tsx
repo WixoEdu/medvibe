@@ -41,7 +41,7 @@ function DashboardInner({ content }: { content: ContentBundle }) {
   return (
     <div>
       <h1 className={styles.title}>Panel de administrador</h1>
-      <p className={styles.subtitle}>Vista general de usuarios, progreso y comentarios de MedVibe.</p>
+      <p className={styles.subtitle}>Vista general de usuarios, progreso y comentarios de Medvibe.</p>
 
       {error && <p className={styles.emptyNote}><Glyph e="⚠" /> {error}</p>}
 

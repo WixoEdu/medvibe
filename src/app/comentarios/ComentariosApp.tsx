@@ -55,12 +55,12 @@ export default function ComentariosApp() {
       <section className={styles.hero}>
         <h1 className={styles.title}><Glyph e="💬" /> Comentarios y reportes</h1>
         <p className={styles.subtitle}>
-          Cuéntanos cómo te fue estudiando con MedVibe, reporta un error de contenido o de la app, o sugiere
+          Cuéntanos cómo te fue estudiando con Medvibe, reporta un error de contenido o de la app, o sugiere
           un tema que sientas que falta. Lo revisamos directamente para mejorar la app.
         </p>
         <p className={styles.privacyNote}>
           <Glyph e="🔒" /> Tu comentario queda asociado a tu cuenta (para poder darte seguimiento), pero solo tú y el
-          equipo de MedVibe pueden verlo — nunca se muestra a otros usuarios.
+          equipo de Medvibe pueden verlo — nunca se muestra a otros usuarios.
         </p>
       </section>
 

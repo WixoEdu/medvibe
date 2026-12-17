@@ -39,7 +39,7 @@ export function useGameScores() {
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
-          console.error("[MedVibe] No se pudo cargar los puntajes de juegos:", error.message);
+          console.error("[Medvibe] No se pudo cargar los puntajes de juegos:", error.message);
           setRemote({ ...EMPTY_GAME_SCORES });
           return;
         }
@@ -62,7 +62,7 @@ export function useGameScores() {
           return { ...base, [game]: [score, ...base[game]] };
         });
         const { error } = await supabase.from("game_scores").insert({ user_id: user.id, game, score });
-        if (error) console.error("[MedVibe] No se pudo guardar el puntaje:", error.message);
+        if (error) console.error("[Medvibe] No se pudo guardar el puntaje:", error.message);
       } else {
         setLocal((prev) => ({ ...prev, [game]: [score, ...prev[game]] }));
       }

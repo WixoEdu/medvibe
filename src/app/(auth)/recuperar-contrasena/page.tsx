@@ -63,7 +63,7 @@ export default function RecuperarContrasenaPage() {
 
       {!isSupabaseConfigured && (
         <p className={styles.warnBox}>
-          <Glyph e="⚠" /> Esta instancia de MedVibe todavía no tiene Supabase configurado, así que este formulario no
+          <Glyph e="⚠" /> Esta instancia de Medvibe todavía no tiene Supabase configurado, así que este formulario no
           funcionará hasta que se agreguen las variables de entorno (ver SUPABASE_SETUP.md).
         </p>
       )}

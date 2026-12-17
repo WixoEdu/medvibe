@@ -13,7 +13,7 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 if (!isSupabaseConfigured && typeof window !== "undefined") {
   // Solo advertir en el navegador para no ensuciar los logs de build/SSR.
   console.warn(
-    "[MedVibe] Supabase no está configurado. Define NEXT_PUBLIC_SUPABASE_URL y " +
+    "[Medvibe] Supabase no está configurado. Define NEXT_PUBLIC_SUPABASE_URL y " +
       "NEXT_PUBLIC_SUPABASE_ANON_KEY (ver SUPABASE_SETUP.md) para habilitar cuentas " +
       "de usuario y progreso en la nube. Mientras tanto, la app sigue funcionando " +
       "en modo invitado con progreso guardado solo en este navegador."

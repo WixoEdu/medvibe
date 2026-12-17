@@ -41,7 +41,7 @@ export default function LoginPage() {
 
       {!isSupabaseConfigured && (
         <p className={styles.warnBox}>
-          <Glyph e="⚠" /> Esta instancia de MedVibe todavía no tiene Supabase configurado, así que el inicio de sesión no
+          <Glyph e="⚠" /> Esta instancia de Medvibe todavía no tiene Supabase configurado, así que el inicio de sesión no
           funcionará hasta que se agreguen las variables de entorno (ver SUPABASE_SETUP.md).
         </p>
       )}

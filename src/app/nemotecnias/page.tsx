@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import NemotecniasApp from "./NemotecniasApp";
 
 export const metadata: Metadata = {
-  title: "Nemotecnias | MedVibe",
+  title: "Nemotecnias | Medvibe",
 };
 
 export default function NemotecniasPage() {

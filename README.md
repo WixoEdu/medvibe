@@ -1,4 +1,4 @@
-# MedVibe
+# Medvibe
 
 App de estudio para el **Examen de Oposición Nacional de Primera Especialidad
 de Medicina** (Guatemala), pensada para quienes se preparan para optar a una

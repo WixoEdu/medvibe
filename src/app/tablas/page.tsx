@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import TablasApp from "./TablasApp";
 
 export const metadata: Metadata = {
-  title: "Tablas | MedVibe",
+  title: "Tablas | Medvibe",
 };
 
 export default function TablasPage() {

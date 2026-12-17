@@ -37,7 +37,7 @@ export default function SessionClock() {
   return (
     <span className={styles.clock} title="Tiempo que llevas usando la app en esta sesión">
       <span className={styles.dot} aria-hidden="true" />
-      <span className={styles.label}>En sesión ·</span> {format(seconds)}
+      {format(seconds)}
     </span>
   );
 }

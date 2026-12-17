@@ -37,7 +37,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <footer className={styles.footer}>
           <p>
-            MedVibe · Material de apoyo para el Examen de Oposición Nacional de Primera Especialidad de Medicina
+            Medvibe · Material de apoyo para el Examen de Oposición Nacional de Primera Especialidad de Medicina
             (Guatemala). No sustituye las guías oficiales de la Facultad de Ciencias Médicas – USAC ni la
             bibliografía de tu programa de estudio.
           </p>

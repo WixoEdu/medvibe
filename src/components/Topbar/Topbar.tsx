@@ -28,7 +28,7 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
         <span className={styles.brandMark} aria-hidden="true">
           <Glyph e="⚕" />
         </span>
-        MedVibe
+        Medvibe
       </Link>
       <Breadcrumbs />
       <div className={styles.spacer} />
