@@ -50,3 +50,9 @@
 :global(:root[data-focus="true"]) .footer {
   display: none;
 }
+
+@media (min-width: 960px) {
+  :global(:root[data-sidebar="collapsed"]:not([data-focus="true"])) .content {
+    margin-left: 84px;
+  }
+}

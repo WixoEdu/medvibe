@@ -241,3 +241,40 @@
   cursor: pointer;
   padding: 0.25rem;
 }
+
+/* Menú colapsado (solo escritorio): queda una columna de iconos. */
+@media (min-width: 960px) {
+  :global(:root[data-sidebar="collapsed"]) .sidebar {
+    width: 84px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  :global(:root[data-sidebar="collapsed"]) .brandText,
+  :global(:root[data-sidebar="collapsed"]) .linkLabel,
+  :global(:root[data-sidebar="collapsed"]) .utilLabel,
+  :global(:root[data-sidebar="collapsed"]) .profileText,
+  :global(:root[data-sidebar="collapsed"]) .profileMenu {
+    display: none;
+  }
+
+  :global(:root[data-sidebar="collapsed"]) .brand,
+  :global(:root[data-sidebar="collapsed"]) .link,
+  :global(:root[data-sidebar="collapsed"]) .utilItem,
+  :global(:root[data-sidebar="collapsed"]) .profile {
+    justify-content: center;
+  }
+
+  :global(:root[data-sidebar="collapsed"]) .utilItem {
+    position: relative;
+  }
+
+  :global(:root[data-sidebar="collapsed"]) .badge {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.35rem;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    font-size: 0.65rem;
+  }
+}

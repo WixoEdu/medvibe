@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import styles from "./Topbar.module.css";
-import { Glyph } from "@/components/ui/Icon";
+import Icon, { Glyph } from "@/components/ui/Icon";
 
 export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const router = useRouter();
@@ -19,8 +19,8 @@ export default function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
 
   return (
     <header className={styles.header}>
-      <button type="button" className={styles.menuButton} onClick={onMenuClick} aria-label="Abrir menú">
-        <span aria-hidden="true"><Glyph e="☰" /></span>
+      <button type="button" className={styles.menuButton} onClick={onMenuClick} aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú">
+        <Icon name="panel" size={20} />
       </button>
       <Link href="/" className={styles.brandMobile}>
         <span className={styles.brandMark} aria-hidden="true">

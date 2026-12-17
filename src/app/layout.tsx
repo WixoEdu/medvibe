@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 // Aplica el tema guardado antes de pintar (evita parpadeo). "auto" sigue al sistema.
-const themeScript = `try{var m=localStorage.getItem("medvibe.theme")||"auto";var d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}`;
+const themeScript = `try{var m=localStorage.getItem("medvibe.theme")||"auto";var d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";if(localStorage.getItem("medvibe:sidebar")==='"collapsed"')document.documentElement.setAttribute("data-sidebar","collapsed")}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "MedVibe — Estudia para tu oposición de residencia médica",
