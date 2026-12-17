@@ -3,10 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { QuizQuestion, TopicId } from "@/types/content";
+import { useFocusMode } from "@/lib/useFocusMode";
 import { shuffle } from "@/lib/shuffle";
 import { useQuizHistory } from "@/lib/progress/useQuizHistory";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
+import Icon from "@/components/ui/Icon";
 import SourceTag from "@/components/ui/SourceTag";
 import TopicBadge from "@/components/ui/TopicBadge";
 import styles from "./quiz.module.css";
@@ -47,6 +49,7 @@ function QuizInner({ content }: { content: ContentBundle }) {
   const [secondsLeft, setSecondsLeft] = useState(0);
 
   const { addAttempt } = useQuizHistory();
+  useFocusMode(stage === "session");
 
   const pool = useMemo(
     () => content.questions.filter((q) => selectedTopics.includes(q.topicId)),
@@ -227,6 +230,9 @@ function QuizInner({ content }: { content: ContentBundle }) {
           <span className={styles.progressText}>
             Pregunta {index + 1} de {questions.length}
           </span>
+          <button type="button" className={styles.exitButton} onClick={restart}>
+            <Icon name="x" size={14} /> Salir
+          </button>
           {mode === "examen" && (
             <span className={`${styles.timer} ${secondsLeft < 60 ? styles.timerLow : ""}`}>
               ⏱ {minutes}:{seconds.toString().padStart(2, "0")}

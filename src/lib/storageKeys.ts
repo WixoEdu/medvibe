@@ -26,3 +26,11 @@ export const EMPTY_GAME_SCORES: GameScores = {
   contrarreloj: [],
   ahorcado: [],
 };
+
+export interface HtaLevelProgress {
+  best: number;
+  passed: boolean;
+  attempts: number;
+}
+export type HtaLevelsState = Record<string, HtaLevelProgress>;
+export const EMPTY_HTA_LEVELS: HtaLevelsState = {};

@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import type { HtaQuestion } from "@/types/content";
 import { shuffle } from "@/lib/shuffle";
 import { useLocalStorage } from "@/lib/useLocalStorage";
-import { STORAGE_KEYS } from "@/lib/storageKeys";
+import { STORAGE_KEYS, EMPTY_HTA_LEVELS, type HtaLevelsState } from "@/lib/storageKeys";
+import { useFocusMode } from "@/lib/useFocusMode";
+import { useQuizHistory } from "@/lib/progress/useQuizHistory";
+import Icon from "@/components/ui/Icon";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import SourceTag from "@/components/ui/SourceTag";
@@ -31,14 +34,6 @@ interface Answer {
 
 const PASS_PCT = 70;
 
-interface LevelProgress {
-  best: number;
-  passed: boolean;
-  attempts: number;
-}
-type LevelsState = Record<string, LevelProgress>;
-const EMPTY_LEVELS: LevelsState = {};
-
 function prepare(q: HtaQuestion): Prepared {
   const options = shuffle([q.answer, ...q.wrong]);
   return { q, options, correctIndex: options.indexOf(q.answer) };
@@ -62,10 +57,12 @@ function HtaInner({ content }: { content: ContentBundle }) {
     return [...map.entries()].sort((a, b) => a[0] - b[0]);
   }, [all]);
 
-  const [progress, setProgress] = useLocalStorage<LevelsState>(STORAGE_KEYS.htaLevels, EMPTY_LEVELS);
+  const [progress, setProgress] = useLocalStorage<HtaLevelsState>(STORAGE_KEYS.htaLevels, EMPTY_HTA_LEVELS);
   const [view, setView] = useState<View>("niveles");
   const [activeLevel, setActiveLevel] = useState<number | null>(null);
   const [stage, setStage] = useState<Stage>("config");
+  const { addAttempt } = useQuizHistory();
+  useFocusMode(stage === "session");
   const [mode, setMode] = useState<Mode>("quiz");
   const [selectedSections, setSelectedSections] = useState<string[]>(() => sections.map(([s]) => s));
   const [count, setCount] = useState(20);
@@ -127,6 +124,14 @@ function HtaInner({ content }: { content: ContentBundle }) {
     setSelected(null);
     setRevealed(false);
     if (index + 1 >= items.length) {
+      if (finalAnswers && mode === "quiz") {
+        addAttempt({
+          topicId: "hta2025",
+          total: finalAnswers.length,
+          correct: finalAnswers.filter((a) => a.selectedIndex === a.item.correctIndex).length,
+          mode: "practica",
+        });
+      }
       if (finalAnswers && mode === "quiz" && items.length === levelSize(activeLevel)) {
         finishLevel(finalAnswers.filter((a) => a.selectedIndex === a.item.correctIndex).length);
       }
@@ -226,7 +231,7 @@ function HtaInner({ content }: { content: ContentBundle }) {
                   className={`${styles.levelCard} ${prog?.passed ? styles.levelDone : ""}`}
                   onClick={() => startLevel(level)}
                 >
-                  <span className={styles.levelNum}>{unlocked ? (prog?.passed ? "✅" : level) : "🔒"}</span>
+                  <span className={styles.levelNum}>{unlocked ? prog?.passed ? <Icon name="check" size={20} /> : level : <Icon name="lock" size={18} />}</span>
                   <span className={styles.levelBody}>
                     <strong>
                       Nivel {level}
@@ -313,6 +318,9 @@ function HtaInner({ content }: { content: ContentBundle }) {
           <span className={quiz.progressText}>
             Pregunta {index + 1} de {items.length}
           </span>
+          <button type="button" className={quiz.exitButton} onClick={() => setStage("config")}>
+            <Icon name="x" size={14} /> Salir
+          </button>
         </div>
         <div className={quiz.progressTrack}>
           <div className={quiz.progressFill} style={{ width: `${(index / items.length) * 100}%` }} />
@@ -393,6 +401,9 @@ function HtaInner({ content }: { content: ContentBundle }) {
           <span className={styles.stats}>
             ✅ {known.length} · 🔁 {review.length}
           </span>
+          <button type="button" className={quiz.exitButton} style={{ marginLeft: "1rem" }} onClick={() => setStage("config")}>
+            <Icon name="x" size={14} /> Salir
+          </button>
         </div>
         <div className={quiz.progressTrack}>
           <div className={quiz.progressFill} style={{ width: `${(index / items.length) * 100}%` }} />

@@ -1,0 +1,43 @@
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.grid {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.axis {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+}
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legendItem i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legendItem b {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.empty {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 2rem 0.5rem;
+  font-size: 0.85rem;
+}

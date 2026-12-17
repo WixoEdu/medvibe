@@ -56,3 +56,32 @@
 .syncLink:hover {
   text-decoration: underline;
 }
+
+.panel {
+  margin-top: 1rem;
+  padding: 1.15rem 1.2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.panelTitle {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.levelBar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.35rem;
+}
+
+.levelSeg {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-surface-alt);
+}
+
+.levelSegDone {
+  background: var(--color-accent);
+}

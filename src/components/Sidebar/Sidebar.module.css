@@ -127,3 +127,8 @@
   background: var(--color-text);
   color: var(--color-on-primary);
 }
+
+:global(:root[data-focus="true"]) .sidebar,
+:global(:root[data-focus="true"]) .scrim {
+  display: none;
+}
