@@ -75,6 +75,108 @@ const paths: Record<string, React.ReactNode> = {
   book: <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11" />,
   x: <path d="M6 6l12 12M18 6 6 18" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  alert: <path d="M12 4 2.8 19.5a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5zM12 10v4M12 17.5h.01" />,
+  save: <path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM8 4v5h7V4M8 20v-6h8v6" />,
+  cloud: <path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8z" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  bolt: <path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" />,
+  refresh: <path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4.5h-4.5" />,
+  key: (
+    <>
+      <circle cx="8" cy="15" r="4" />
+      <path d="m11 12 8-8M16 7l3 3" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  bug: (
+    <>
+      <rect x="8" y="8" width="8" height="12" rx="4" />
+      <path d="M9 8a3 3 0 0 1 6 0M4 12h4M16 12h4M5 18l3-2M19 18l-3-2M5 6l3 2M19 6l-3 2" />
+    </>
+  ),
+  bulb: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />,
+  frown: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9 9.5h.01M15 9.5h.01M8.5 16c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2" />
+    </>
+  ),
+  smile: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2" />
+    </>
+  ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
+    </>
+  ),
+  flask: <path d="M9 3h6M10 3v6L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3M7.5 15h9" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z" />
+    </>
+  ),
+  scissors: (
+    <>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <path d="M8 7.5 20 17M8 16.5 20 7" />
+    </>
+  ),
+  female: (
+    <>
+      <circle cx="12" cy="9" r="5" />
+      <path d="M12 14v7M9 18h6" />
+    </>
+  ),
+  text: <path d="M4 19 10 5l6 14M6.5 14h7M18 10v9M18 13.5a3 3 0 1 1 0 5" />,
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" />
+    </>
+  ),
+  half: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  hand: <path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 9.5a1.5 1.5 0 0 1 3 0V11M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.300-1.900L9 15" />,
 };
 
 export default function Icon({
@@ -102,5 +204,28 @@ export default function Icon({
     >
       {paths[name]}
     </svg>
+  );
+}
+
+const GLYPHS: Record<string, string> = {
+  "✅": "check", "❌": "x", "⚠": "alert", "📚": "book", "💾": "save", "☁": "cloud", "☰": "menu", "⚕": "heart",
+  "👤": "user", "🚀": "bolt", "🗓": "calendar", "🏆": "trophy", "🎛": "grid", "📝": "quiz", "🧠": "brain",
+  "🔁": "refresh", "🎉": "spark", "➡": "arrow", "🎯": "target", "📖": "book", "⏱": "clock", "🔑": "key",
+  "📬": "mail", "🔐": "lock", "🔒": "lock", "💬": "message", "🐞": "bug", "💡": "bulb", "👆": "hand",
+  "😕": "frown", "😔": "frown", "📊": "table", "❓": "help", "🧩": "grid", "🔤": "text", "🧬": "flask",
+  "😌": "smile", "🃏": "cards", "🎮": "gamepad", "🫀": "pulse", "🔪": "scissors", "🧒": "smile", "🤰": "female",
+  "🌎": "globe", "👥": "users", "🌗": "half", "☀": "sun", "🌙": "moon", "❤": "heart", "🖤": "heart", "🛠": "tools",
+  "🏠": "home",
+};
+
+/** Renderiza como icono de línea el emoji dado (para datos que aún guardan emojis). */
+export function Glyph({ e, size = 16 }: { e: string; size?: number }) {
+  const key = e.replace(/\uFE0F/g, "").trim();
+  const name = GLYPHS[key];
+  if (!name) return null;
+  return (
+    <span style={{ display: "inline-flex", verticalAlign: "-0.18em", lineHeight: 0, ...(key === "🖤" ? { opacity: 0.25 } : {}) }}>
+      <Icon name={name} size={size} fill={key === "❤" || key === "🖤"} />
+    </span>
   );
 }

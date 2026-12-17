@@ -4,6 +4,7 @@ import Link from "next/link";
 import ProgressSummary from "@/components/ProgressSummary/ProgressSummary";
 import ContentGate from "@/components/ui/ContentGate";
 import styles from "./page.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const FEATURES = [
   {
@@ -42,7 +43,7 @@ export default function HomeApp() {
   return (
     <div>
       <section className={styles.hero}>
-        <span className={styles.eyebrow}>🇬🇹 Examen de Oposición Nacional de Primera Especialidad de Medicina</span>
+        <span className={styles.eyebrow}>Examen de Oposición Nacional de Primera Especialidad de Medicina</span>
         <h1 className={styles.title}>Prepárate para tu residencia médica en Guatemala</h1>
         <p className={styles.subtitle}>
           MedVibe organiza tu estudio por las áreas troncales del examen: Medicina Interna, Cirugía,
@@ -51,10 +52,10 @@ export default function HomeApp() {
         </p>
         <div className={styles.ctaRow}>
           <Link href="/quiz" className={styles.ctaPrimary}>
-            🚀 Empezar un quiz
+            <Glyph e="🚀" /> Empezar un quiz
           </Link>
           <Link href="/flashcards" className={styles.ctaSecondary}>
-            🃏 Repasar flashcards
+            <Glyph e="🃏" /> Repasar flashcards
           </Link>
         </div>
       </section>
@@ -89,7 +90,7 @@ export default function HomeApp() {
                             style={{ background: `${topic.color}1f`, color: topic.color }}
                             aria-hidden="true"
                           >
-                            {topic.icon}
+                            <Glyph e={topic.icon} />
                           </span>
                           <span className={styles.topicName}>{topic.name}</span>
                         </div>
@@ -129,7 +130,7 @@ export default function HomeApp() {
                             style={{ background: `${topic.color}1f`, color: topic.color }}
                             aria-hidden="true"
                           >
-                            {topic.icon}
+                            <Glyph e={topic.icon} />
                           </span>
                           <span className={styles.topicName}>{topic.name}</span>
                         </div>
@@ -139,7 +140,7 @@ export default function HomeApp() {
                     <Link href="/plan-15-dias" className={styles.topicCard}>
                       <div className={styles.topicCardHead}>
                         <span className={styles.topicIcon} style={{ background: "var(--color-primary-soft)", color: "var(--color-primary)" }} aria-hidden="true">
-                          🗓️
+                          <Glyph e="🗓" />
                         </span>
                         <span className={styles.topicName}>Plan de estudio de 15 días</span>
                       </div>
@@ -164,7 +165,7 @@ export default function HomeApp() {
           {FEATURES.map((f) => (
             <Link key={f.href} href={f.href} className={styles.featureCard}>
               <span className={styles.featureIcon} aria-hidden="true">
-                {f.icon}
+                <Glyph e={f.icon} />
               </span>
               <span className={styles.featureTitle}>{f.title}</span>
               <span className={styles.featureDesc}>{f.desc}</span>

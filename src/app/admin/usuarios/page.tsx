@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useAdminOverview } from "@/lib/admin/useAdminOverview";
 import styles from "../admin.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 function formatDate(iso: string | null) {
   if (!iso) return "—";
@@ -26,7 +27,7 @@ export default function AdminUsuariosPage() {
         {hydrated ? `${users.length} usuario(s) registrado(s) en total.` : "Cargando…"}
       </p>
 
-      {error && <p className={styles.emptyNote}>⚠️ {error}</p>}
+      {error && <p className={styles.emptyNote}><Glyph e="⚠" /> {error}</p>}
 
       <input
         type="search"

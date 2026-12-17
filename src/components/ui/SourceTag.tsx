@@ -1,5 +1,6 @@
 import type { Source } from "@/types/content";
 import styles from "./SourceTag.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 // Algunas fuentes internas (p. ej. los resúmenes CPOEM usados para redactar
 // parte del contenido) se guardan en los datos por trazabilidad, pero no se
@@ -15,7 +16,7 @@ export default function SourceTag({ source }: { source: Source }) {
   return (
     <p className={styles.tag}>
       <span className={styles.icon} aria-hidden="true">
-        📚
+        <Glyph e="📚" />
       </span>
       <span>
         <span className={styles.label}>Fuente: </span>

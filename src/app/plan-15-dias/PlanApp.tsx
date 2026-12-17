@@ -6,6 +6,7 @@ import type { ContentBundle } from "@/contexts/ContentContext";
 import type { StudyPlanActivity } from "@/types/content";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import styles from "./plan.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const ACTIVITY_ICON: Record<StudyPlanActivity["type"], string> = {
   quiz: "📝",
@@ -37,7 +38,7 @@ function PlanInner({ content }: { content: ContentBundle }) {
         <Link href="/" className={styles.backLink}>
           ← Inicio
         </Link>
-        <span className={styles.eyebrow}>🗓️ Para el examen de admisión USAC/UNADE</span>
+        <span className={styles.eyebrow}><Glyph e="🗓" /> Para el examen de admisión USAC/UNADE</span>
         <h1 className={styles.title}>Plan de estudio de 15 días</h1>
         <p className={styles.subtitle}>
           Un cronograma día a día de Biología y Química, pensado para un aspirante que solo tiene dos
@@ -46,13 +47,13 @@ function PlanInner({ content }: { content: ContentBundle }) {
         </p>
         <div className={styles.actionsRow}>
           <Link href="/temas/ciencias-basicas" className={`${styles.actionButton} ${styles.actionButtonPrimary}`}>
-            🧬 Ver el área completa
+            <Glyph e="🧬" /> Ver el área completa
           </Link>
           <Link href="/quiz?tema=ciencias-basicas" className={styles.actionButton}>
-            📝 Practicar quiz
+            <Glyph e="📝" /> Practicar quiz
           </Link>
           <Link href="/flashcards?tema=ciencias-basicas" className={styles.actionButton}>
-            🃏 Flashcards
+            <Glyph e="🃏" /> Flashcards
           </Link>
         </div>
         {hydrated && (
@@ -76,7 +77,7 @@ function PlanInner({ content }: { content: ContentBundle }) {
                 <div className={styles.dayHead}>
                   <span className={styles.dayNumber}>Día {d.day}</span>
                   <h2 className={styles.dayTitle}>{d.title}</h2>
-                  <span className={styles.dayMinutes}>⏱️ ~{d.estimatedMinutes} min</span>
+                  <span className={styles.dayMinutes}><Glyph e="⏱" /> ~{d.estimatedMinutes} min</span>
                   <label className={styles.doneToggle}>
                     <input type="checkbox" checked={done} onChange={() => toggleDay(d.day)} />
                     {done ? "Completado" : "Marcar como hecho"}
@@ -93,7 +94,7 @@ function PlanInner({ content }: { content: ContentBundle }) {
 
                 <div className={styles.dayBody}>
                   <div>
-                    <h3 className={styles.blockLabel}>🎯 Meta del día</h3>
+                    <h3 className={styles.blockLabel}><Glyph e="🎯" /> Meta del día</h3>
                     <ul className={styles.goalsList}>
                       {d.goals.map((g, i) => (
                         <li key={i}>{g}</li>
@@ -101,11 +102,11 @@ function PlanInner({ content }: { content: ContentBundle }) {
                     </ul>
                   </div>
                   <div>
-                    <h3 className={styles.blockLabel}>✅ Actividades</h3>
+                    <h3 className={styles.blockLabel}><Glyph e="✅" /> Actividades</h3>
                     <ul className={styles.activitiesList}>
                       {d.activities.map((a, i) => (
                         <li key={i}>
-                          <span aria-hidden="true">{ACTIVITY_ICON[a.type]}</span> {a.description}
+                          <span aria-hidden="true"><Glyph e={ACTIVITY_ICON[a.type]} /></span> {a.description}
                         </li>
                       ))}
                     </ul>

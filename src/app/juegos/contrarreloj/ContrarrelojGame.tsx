@@ -8,6 +8,7 @@ import { useGameScores } from "@/lib/progress/useGameScores";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./contrarreloj.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const STARTING_LIVES = 3;
 const SECONDS_PER_QUESTION = 15;
@@ -115,7 +116,7 @@ function ContrarrelojInner({ content }: { content: ContentBundle }) {
           <Link href="/juegos" style={{ fontSize: "0.82rem", color: "var(--color-text-muted)" }}>
             ← Volver a juegos
           </Link>
-          <h1 className={styles.title}>⏱️ Contrarreloj</h1>
+          <h1 className={styles.title}><Glyph e="⏱" /> Contrarreloj</h1>
           <p className={styles.subtitle}>
             Tienes {SECONDS_PER_QUESTION} segundos por pregunta y {STARTING_LIVES} vidas. Responde tantas
             preguntas como puedas de todas las áreas del examen antes de perderlas todas.
@@ -123,7 +124,7 @@ function ContrarrelojInner({ content }: { content: ContentBundle }) {
         </header>
         {bestScore > 0 && (
           <p style={{ fontSize: "0.82rem", color: "var(--color-text-muted)", marginBottom: "0.5rem" }}>
-            🏆 Tu mejor puntaje: {bestScore} respuestas correctas
+            <Glyph e="🏆" /> Tu mejor puntaje: {bestScore} respuestas correctas
           </p>
         )}
         <button type="button" className={styles.startButton} onClick={startGame}>
@@ -139,7 +140,9 @@ function ContrarrelojInner({ content }: { content: ContentBundle }) {
       <div>
         <div className={styles.hud}>
           <div className={styles.hudGroup}>
-            <span className={styles.livesRow}>{"❤️".repeat(lives)}{"🖤".repeat(STARTING_LIVES - lives)}</span>
+            <span className={styles.livesRow}>{Array.from({ length: STARTING_LIVES }, (_, i) => (
+            <Glyph key={i} e={i < lives ? "❤️" : "🖤"} size={18} />
+          ))}</span>
           </div>
           <span className={styles.scoreTag}>Puntaje: {score}</span>
         </div>
@@ -174,9 +177,9 @@ function ContrarrelojInner({ content }: { content: ContentBundle }) {
     <div className={styles.summaryCard}>
       <div className={styles.summaryValue}>{score}</div>
       <p className={styles.summaryLabel}>respuestas correctas antes de quedarte sin vidas</p>
-      {bestScore > 0 && <p className={styles.summaryLabel}>🏆 Mejor puntaje guardado: {bestScore}</p>}
+      {bestScore > 0 && <p className={styles.summaryLabel}><Glyph e="🏆" /> Mejor puntaje guardado: {bestScore}</p>}
       <button type="button" className={styles.startButton} onClick={startGame}>
-        🔁 Jugar otra vez
+        <Glyph e="🔁" /> Jugar otra vez
       </button>
     </div>
   );

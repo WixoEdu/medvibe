@@ -7,6 +7,7 @@ import MnemonicCard from "@/components/MnemonicCard/MnemonicCard";
 import ContentGate from "@/components/ui/ContentGate";
 import type { ContentBundle } from "@/contexts/ContentContext";
 import styles from "./nemotecnias.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 export default function NemotecniasApp() {
   return <ContentGate>{(content) => <NemotecniasInner content={content} />}</ContentGate>;
@@ -50,7 +51,7 @@ function NemotecniasInner({ content }: { content: ContentBundle }) {
             className={`${styles.pillButton} ${filter === t.id ? styles.pillButtonActive : ""}`}
             onClick={() => setFilter(t.id)}
           >
-            {t.icon} {t.shortName}
+            <Glyph e={t.icon} /> {t.shortName}
           </button>
         ))}
       </div>

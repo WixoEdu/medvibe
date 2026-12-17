@@ -13,6 +13,7 @@ import type { ContentBundle } from "@/contexts/ContentContext";
 import SourceTag from "@/components/ui/SourceTag";
 import quiz from "../quiz/quiz.module.css";
 import styles from "./hta.module.css";
+import { Glyph } from "@/components/ui/Icon";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const COUNT_OPTIONS = [20, 50, 100];
@@ -177,14 +178,14 @@ function HtaInner({ content }: { content: ContentBundle }) {
             className={`${quiz.pillButton} ${view === "niveles" ? quiz.pillButtonActive : ""}`}
             onClick={() => setView("niveles")}
           >
-            🏆 Niveles
+            <Glyph e="🏆" /> Niveles
           </button>
           <button
             type="button"
             className={`${quiz.pillButton} ${view === "libre" ? quiz.pillButtonActive : ""}`}
             onClick={() => setView("libre")}
           >
-            🎛️ Práctica libre
+            <Glyph e="🎛" /> Práctica libre
           </button>
         </div>
 
@@ -197,14 +198,14 @@ function HtaInner({ content }: { content: ContentBundle }) {
               className={`${quiz.pillButton} ${mode === "quiz" ? quiz.pillButtonActive : ""}`}
               onClick={() => setMode("quiz")}
             >
-              📝 Quiz (opción múltiple)
+              <Glyph e="📝" /> Quiz (opción múltiple)
             </button>
             <button
               type="button"
               className={`${quiz.pillButton} ${mode === "memorizar" ? quiz.pillButtonActive : ""}`}
               onClick={() => setMode("memorizar")}
             >
-              🧠 Memorizar (recuerdo activo)
+              <Glyph e="🧠" /> Memorizar (recuerdo activo)
             </button>
           </div>
         </div>
@@ -364,7 +365,7 @@ function HtaInner({ content }: { content: ContentBundle }) {
                   selected === item.correctIndex ? quiz.correctHeading : quiz.incorrectHeading
                 }`}
               >
-                {selected === item.correctIndex ? "✅ ¡Correcto!" : "❌ Incorrecto"}
+                {selected === item.correctIndex ? <><Glyph e="✅" /> ¡Correcto!</> : <><Glyph e="❌" /> Incorrecto</>}
               </p>
               <p style={{ marginBottom: "0.6rem" }}>{item.q.explanation}</p>
               <SourceTag source={item.q.source} />
@@ -399,7 +400,7 @@ function HtaInner({ content }: { content: ContentBundle }) {
             Tarjeta {index + 1} de {items.length}
           </span>
           <span className={styles.stats}>
-            ✅ {known.length} · 🔁 {review.length}
+            <Glyph e="✅" /> {known.length} · <Glyph e="🔁" /> {review.length}
           </span>
           <button type="button" className={quiz.exitButton} style={{ marginLeft: "1rem" }} onClick={() => setStage("config")}>
             <Icon name="x" size={14} /> Salir
@@ -421,10 +422,10 @@ function HtaInner({ content }: { content: ContentBundle }) {
               <p>{item.q.explanation}</p>
               <div className={styles.rateRow}>
                 <button type="button" className={quiz.nextButton} onClick={() => rate(true)}>
-                  ✅ Lo sabía
+                  <Glyph e="✅" /> Lo sabía
                 </button>
                 <button type="button" className={quiz.pillButton} onClick={() => rate(false)}>
-                  🔁 Repasar
+                  <Glyph e="🔁" /> Repasar
                 </button>
               </div>
             </>
@@ -456,21 +457,21 @@ function HtaInner({ content }: { content: ContentBundle }) {
       <div className={quiz.resultsActions}>
         {mode === "quiz" && activeLevel !== null && items.length === levelSize(activeLevel) && (
           <span className={styles.stats}>
-            {pct >= PASS_PCT ? `🎉 ¡Nivel ${activeLevel} aprobado!` : `Necesitas ${PASS_PCT}% para aprobar el nivel.`}
+            {pct >= PASS_PCT ? <><Glyph e="🎉" /> ¡Nivel {activeLevel} aprobado!</> : `Necesitas ${PASS_PCT}% para aprobar el nivel.`}
           </span>
         )}
         {mode === "quiz" && activeLevel !== null && items.length === levelSize(activeLevel) && pct >= PASS_PCT && levelSize(activeLevel + 1) > 0 && (
           <button type="button" className={quiz.nextButton} onClick={() => startLevel(activeLevel + 1)}>
-            ➡️ Nivel {activeLevel + 1}
+            <Glyph e="➡" /> Nivel {activeLevel + 1}
           </button>
         )}
         {missedCount > 0 && (
           <button type="button" className={quiz.nextButton} onClick={retryMissed}>
-            🎯 Repasar las {missedCount} falladas
+            <Glyph e="🎯" /> Repasar las {missedCount} falladas
           </button>
         )}
         <button type="button" className={quiz.pillButton} onClick={() => setStage("config")}>
-          🔁 Nueva sesión
+          <Glyph e="🔁" /> Nueva sesión
         </button>
       </div>
 
@@ -481,7 +482,7 @@ function HtaInner({ content }: { content: ContentBundle }) {
             return (
               <div key={a.item.q.id} className={quiz.reviewItem}>
                 <div className={`${quiz.reviewItemHead} ${ok ? quiz.reviewOk : quiz.reviewBad}`}>
-                  {ok ? "✅" : "❌"} Pregunta {i + 1} · {a.item.q.section}
+                  <Glyph e={ok ? "✅" : "❌"} /> Pregunta {i + 1} · {a.item.q.section}
                 </div>
                 <p className={quiz.reviewStem}>{a.item.q.stem}</p>
                 {!ok && (

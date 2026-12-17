@@ -63,7 +63,7 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
-  background: var(--color-text);
+  background: var(--color-primary);
   color: var(--color-on-primary);
   font-size: 1.15rem;
   flex-shrink: 0;
@@ -124,7 +124,7 @@
 }
 
 .linkActive .linkIcon {
-  background: var(--color-text);
+  background: var(--color-primary);
   color: var(--color-on-primary);
 }
 
